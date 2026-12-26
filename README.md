@@ -2,6 +2,6 @@
 
 Quran with translations, tafsir and recitations, and hadith collections.
 
-Website: https://quranalmeezan.github.io
+Website: https://quranalmeezan.com
 
 Contact: quranalmeezan@gmail.com
