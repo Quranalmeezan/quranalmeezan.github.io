@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hadith — Quran Al-Meezan</title>
+<meta name="description" content="Read the major hadith collections — Sahih al-Bukhari, Sahih Muslim, the Sunan and more — in Arabic with Urdu, English and other translations.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Bengali&family=Noto+Sans+Tamil&display=swap" rel="stylesheet">
+<style>
+:root{--green:#173d2a;--green2:#1f5238;--green3:#2f6b3d;--gold:#c9a14a;--gold2:#e2c487;--paper:#fbf7ec;--ink:#1d2420;--muted:#5d6a62;--line:#e4dcc6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+[dir=rtl] body{font-family:"Noto Nastaliq Urdu",Amiri,serif}
+html[lang=ar] body{font-family:Amiri,serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo{width:54px;height:54px;flex:none}
+.bt b{display:block;font-size:21px;color:var(--green)}
+.bt span{display:block;font:15px/1.2 Amiri,serif;color:var(--muted)}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.4px;text-transform:uppercase;padding:8px 12px;border-radius:8px;color:#334}
+nav a:hover{background:#f2efe4}
+nav a.on{color:var(--green3)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-inline-start:8px}
+.lang button{border:0;background:none;padding:6px 11px;font:600 13px Inter,sans-serif;cursor:pointer;color:#445}
+.lang button[aria-pressed=true]{background:var(--green);color:#fff}
+
+.band{background:linear-gradient(135deg,var(--green2),var(--green));color:#fff}
+.band .wrap{padding-top:30px;padding-bottom:30px}
+.band h1{margin:0 0 6px;font-size:clamp(24px,3vw,34px)}
+.pbuh{font-family:Amiri,serif;font-weight:400}
+[dir=rtl] .band h1{line-height:1.9}
+.band p{margin:0;color:#dce8df;max-width:75ch}
+
+/* bookshelf */
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:26px 0}
+.book{display:grid;gap:4px;text-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;cursor:pointer;font:inherit;color:inherit;position:relative;overflow:hidden}
+.book:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:6px;background:var(--green3)}
+.book:hover{border-color:var(--gold);box-shadow:0 6px 18px #0001}
+.book .ar{font:700 24px/1.5 Amiri,serif;color:var(--green);direction:rtl}
+.book .en{font-weight:600}
+.book .ur{font:15px/2 "Noto Nastaliq Urdu",serif;color:var(--muted);direction:rtl}
+.book .n{font-size:13px;color:var(--muted)}
+.book.on{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+
+/* reader */
+.bar{position:static;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:end;gap:10px;padding-top:12px;padding-bottom:12px}
+.bar label{display:grid;gap:3px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.bar select,.bar input{min-height:40px;border-radius:9px;border:1px solid #d8cfb6;background:#fff;font:500 15px Inter,"Noto Nastaliq Urdu",Amiri,sans-serif;padding:0 10px;color:var(--ink)}
+.bar #hBook{min-width:200px}.bar #hChap{min-width:260px;max-width:420px}.bar #hNum{width:110px}.bar #hQ{width:200px}
+.btn{min-height:40px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--green3);background:#fff;color:var(--green3);border-radius:9px;padding:0 12px;font:600 14px Inter,sans-serif;cursor:pointer}
+.btn.p{background:var(--green3);color:#fff}
+.btn.ab{background:#9a7426;border-color:#9a7426;color:#fff}.btn.ab:hover{background:#80601d}
+.hc .tr2{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.hc div:has(>.tr[lang=ur])>.tl{text-align:right}
+.hc .tl{display:block;font:600 11.5px Inter,sans-serif;color:var(--muted);margin-bottom:2px;letter-spacing:.2px}
+.band .ab{margin-top:12px;background:#c9a14a;border-color:#c9a14a;color:#1d1a10}.band .ab:hover{background:#e2c487}
+
+.bioDlg{width:min(760px,96vw);max-height:90vh;border:0;border-radius:16px;padding:0;background:#fbf7ec;color:#1d2420;box-shadow:0 20px 60px #0006}
+.bioDlg::backdrop{background:#0b1a1299}
+.bioDlg .bh{display:flex;align-items:center;gap:10px;padding:14px 18px;background:#173d2a;color:#fff}
+.bioDlg .bh h2{margin:0;font:700 18px Inter,sans-serif;flex:1;color:#e2c487}
+.bioDlg .bx{border:0;background:#ffffff1f;color:#fff;width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
+.bioDlg .bb{padding:12px 18px 18px;display:grid;gap:8px}
+.bioDlg .bq{min-height:44px;border:1px solid #e4dcc6;border-radius:10px;background:#fff;padding:0 12px;font-size:16px;width:100%;box-sizing:border-box}
+.bioDlg .bn{margin:0;font-size:13px;color:#5d6a62}
+.bioDlg .bl{display:grid;gap:8px;max-height:62vh;overflow:auto;text-align:left;padding-bottom:4px}
+.bioDlg .bl h3{margin:12px 2px 2px;font:700 14px Inter,sans-serif;color:#9a7426}
+.bioDlg .bio{border:1px solid #e4dcc6;border-radius:10px;background:#fff;font-family:Inter,sans-serif}
+.bioDlg .bio summary{cursor:pointer;padding:10px 12px;list-style:none;display:grid;gap:2px}
+.bioDlg .bio summary::-webkit-details-marker{display:none}
+.bioDlg .bio summary b{color:#173d2a;font-size:16px}
+.bioDlg .bio summary .nv{font-family:"Noto Naskh Arabic",Amiri,serif;color:#1d2420;font-size:16px}
+.bioDlg .bio summary small{color:#5d6a62;font-size:13px}
+.bioDlg .bio[open] summary{border-bottom:1px solid #e4dcc6}
+.bioDlg .bio .bd{padding:8px 12px 12px;font-size:15px;line-height:1.65}
+.bioDlg .bio .bd p{margin:6px 0}
+.bioDlg .bio .bd .wk b{color:#9a7426}
+.bioDlg .bio .bd .sr{font-size:12px;color:#5d6a62;word-break:break-word}
+.bioDlg .bio .bd .sr a{color:#2f6b3d}
+.bioDlg .bio.cur{border-color:#c9a14a;box-shadow:0 0 0 2px #f5e3b0}
+.bioDlg .empty{color:#5d6a62}
+
+.btn svg{width:18px;height:18px}
+.btn[disabled]{opacity:.45;cursor:default}
+.sp{flex:1}
+.chead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
+.chead h2{margin:0;font-size:22px;color:var(--green)}
+.chead small{color:var(--muted)}
+.list{display:grid;gap:14px;padding-bottom:40px}
+.hd2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.num{font-weight:700;color:#fff;background:var(--green3);border-radius:999px;padding:1px 12px;font-size:14px}
+.ref{font-size:13px;color:var(--muted)}
+.hc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;scroll-margin-top:92px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hc.hit{box-shadow:0 0 0 3px var(--gold2)}
+.hc .ar{direction:rtl;text-align:right;font:700 22px/2 Amiri,serif;color:#12231a;margin:0 0 10px}
+.hc .tr{margin:0;font-size:16px;line-height:1.75;white-space:pre-line}
+.hc .tr[lang=ur]{font-family:"Noto Nastaliq Urdu",serif;font-size:17px;line-height:2.25;direction:rtl;text-align:right}
+.hc .tr[lang=bn]{font-family:"Noto Sans Bengali",sans-serif}
+.hc .tr[lang=ta]{font-family:"Noto Sans Tamil",sans-serif}
+.hc .ar+.tr,.hc .ar+.t1{border-top:1px dashed var(--line);padding-top:10px}
+.gr{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gr span{font-size:12.5px;border-radius:999px;padding:2px 10px;background:#eef3ef;color:#2a4a36;border:1px solid #d5e3d9}
+.gr span.s{background:#e4f2e7;color:#1d5a32;border-color:#bfdcc8}
+.gr span.h{background:#e7f0f7;color:#1f4f74;border-color:#c5dbea}
+.gr span.d{background:#fbf0dc;color:#7a5410;border-color:#ecd7ad}
+.gr span.m{background:#fbe5e2;color:#8a2a1e;border-color:#efc3bc}
+.srch{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:22px 0 0;box-shadow:0 4px 18px #0000000d}
+.srch h2{margin:0 0 10px;font:700 19px Inter,"Noto Nastaliq Urdu",sans-serif;color:var(--green);display:flex;align-items:center;gap:8px}
+.srch h2 svg{width:22px;height:22px;color:var(--gold)}
+.srow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.srow label{display:grid;gap:4px;font:600 12.5px Inter,sans-serif;color:var(--muted)}
+.srow input,.srow select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:#fff;color:var(--ink)}
+.srow .q{flex:1 1 280px}.srow .q input{width:100%;box-sizing:border-box}
+.srow .btn{min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{border:1px solid var(--line);background:var(--paper);color:var(--green);border-radius:999px;padding:6px 13px;font:600 14px Inter,"Noto Nastaliq Urdu",sans-serif;cursor:pointer}
+.chips button:hover{border-color:var(--gold);background:#f5e9c9}
+.shint{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.sres{padding:18px 0 40px}
+.sres .shead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sres .shead h2{margin:0;font-size:20px;color:var(--green)}
+.sres .acts{display:flex;flex-wrap:wrap;gap:8px}
+.bcount{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.bcount button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font:600 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.bcount button b{color:var(--green3)}
+.bcount button.on{background:var(--green3);color:#fff;border-color:var(--green3)}.bcount button.on b{color:#fff}
+.sres h3{margin:18px 0 8px;color:var(--gold);font-size:16px;color:#9a7426}
+.chl{display:grid;gap:8px}
+.chc{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-inline-start:5px solid var(--gold);border-radius:10px;padding:10px 14px}
+.chc .t{font-weight:700;color:var(--green)}.chc small{color:var(--muted);display:block;font-weight:500}
+.chc .bb{display:flex;gap:6px}
+.sh .hd2 .btn{min-height:32px;padding:0 10px;font-size:13px}
+.sh .bk{font-weight:700;color:var(--green)}
+.sprog{padding:30px 0;text-align:center;color:var(--muted)}
+.sprog .bar2{height:8px;background:var(--line);border-radius:9px;max-width:420px;margin:12px auto 0;overflow:hidden}
+.sprog .bar2 i{display:block;height:100%;background:var(--green3);width:0;transition:width .2s}
+mark{background:#ffe58a;color:inherit;border-radius:3px;padding:0 1px}
+.msg{padding:40px 0;color:var(--muted);text-align:center}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:10px 0 40px}
+mark{background:#f7e3a3;border-radius:3px}
+.note{font-size:13px;color:var(--muted);margin:0 0 10px}
+footer{background:var(--green);color:#cfe0d4;font-size:14px}
+footer .wrap{padding-top:24px;padding-bottom:24px;display:grid;gap:6px}
+footer a{color:var(--gold2)}
+[hidden]{display:none!important}
+@media(max-width:820px){.bar{position:static}.hd{flex-wrap:wrap;padding:10px 0}nav{width:100%;justify-content:space-between}.bar #hChap{min-width:0;width:100%}.bar label.cw{width:100%}}
+@media print{header,.bar,.shelf,.band,footer,.pager,.noprint{display:none!important}body{background:#fff}.hc{break-inside:avoid;border-color:#ccc}.wrap{max-width:none;padding:0}}
+/* print mode (opened from the home page) */
+.pbar{display:none}
+body.prm header,body.prm .band,body.prm .shelf,body.prm .bar,body.prm footer,body.prm .pager{display:none!important}
+body.prm{background:#e9e5dc}
+body.prm .pbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:9;background:var(--green);color:#fff;padding:10px 18px}
+.pbar button{border:0;border-radius:9px;background:var(--gold);color:#1d1a10;font:700 15px Inter,sans-serif;padding:10px 16px;cursor:pointer}
+.pbar button[disabled]{opacity:.5;cursor:wait}
+.pbar .tip{font-size:13px;color:#cfe0d4}
+body.prm #view{background:#fff;max-width:900px;margin:18px auto;padding:30px 40px;box-shadow:0 2px 16px #0002}
+.ph1{border:1.5px solid var(--gold);border-radius:10px;padding:12px 16px;text-align:center;margin-bottom:14px}
+.ph1 .q{font:700 26px/1.5 Amiri,serif;color:var(--green)}
+.ph1 .s{font-weight:600}.ph1 .w{font-size:13px;color:var(--muted)}
+.pcred{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:18px;padding-top:8px}
+@media print{@page{margin:14mm 13mm 16mm;@bottom-center{content:counter(page) " / " counter(pages);font:8pt Inter,sans-serif;color:#777}}
+ body.prm{background:#fff}body.prm .pbar{display:none!important}body.prm #view{box-shadow:none;margin:0;padding:0;max-width:none}.hc .ar{font-size:17pt}.hc{padding:10px 14px}}
+
+dialog.gpk{border:0;padding:0;border-radius:14px;width:min(1180px,96vw);max-height:86vh;background:#fffdf5;color:#1d2420;box-shadow:0 20px 60px #0006;overflow:hidden}
+dialog.gpk::backdrop{background:#0006}
+.gpk .gh{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #e6dfcc}
+.gpk .gh b{font:700 22px/1.3 Amiri,serif;color:#a07a1c}
+.gpk .gh button{border:0;background:none;font-size:30px;line-height:1;cursor:pointer;color:#555;padding:0 6px}
+.gpk .gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:14px 16px;padding:18px 20px;overflow:auto;max-height:calc(86vh - 70px)}
+.gpk .gl.w{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.gpk .gl button{min-height:44px;border:0;border-radius:999px;background:linear-gradient(#f7f6f1,#ebe9e2);box-shadow:0 2px 3px #0002;font:500 18px Inter,"Noto Nastaliq Urdu",Amiri,sans-serif;color:#333;cursor:pointer;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gpk .gl.w button{text-align:start;padding:0 16px;font-size:16px}
+.gpk .gl button:hover{background:#e7dfc3}
+.gpk .gl button.on{background:#c9a14a;color:#fff}
+select.gpsel{cursor:pointer}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hd">
+  <a class="brand" href="index.html" aria-label="Quran Al-Meezan"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6b3d"/><stop offset="1" stop-color="#173d2a"/></linearGradient></defs><path d="M32 1l7.9 6.9 10.4-.9 2.4 10.2 9 5.4-4.1 9.4 4.1 9.4-9 5.4-2.4 10.2-10.4-.9L32 63l-7.9-6.9-10.4.9-2.4-10.2-9-5.4 4.1-9.4-4.1-9.4 9-5.4 2.4-10.2 10.4.9z" fill="url(#lg)"/><circle cx="32" cy="32" r="25" fill="none" stroke="#e2c487" stroke-width="1"/><g fill="none" stroke="#f0d89a" stroke-linecap="round" stroke-linejoin="round" color="#f0d89a"><g id="scl">
+<path d="M32 13.2v31.6" stroke-width="2.6"/>
+<path d="M17.5 21.5Q32 17.6 46.5 21.5" stroke-width="2.2"/>
+<path d="M17.5 21.5q-2.4-.2-2.2-2.3M46.5 21.5q2.4-.2 2.2-2.3" stroke-width="1.6"/>
+<path d="M17.5 22l-6 12.6M17.5 22l6 12.6M17.5 22v12.6M46.5 22l-6 12.6M46.5 22l6 12.6M46.5 22v12.6" stroke-width="1"/>
+<path d="M24.5 49.5h15l-2.6-4.4h-9.8z" stroke-width="1.2" fill="currentColor"/>
+<path d="M21 51.2h22" stroke-width="2"/>
+</g>
+<g fill="currentColor" stroke="none"><circle cx="32" cy="12" r="2.4"/><circle cx="32" cy="20.2" r="1.8"/><path d="M10.4 34.4h14.2a7.1 4.6 0 0 1-14.2 0zM39.4 34.4h14.2a7.1 4.6 0 0 1-14.2 0z"/></g></g></svg><span class="bt"><b>Quran Al-Meezan</b><span>قرآن الميزان</span></span></a>
+  <nav>
+   <a href="index.html" data-k="nHome">Home</a>
+   <a href="quran.html" data-k="nQuran">Quran</a>
+   <a href="#" class="on" data-k="nHadith">Hadith</a>
+   <span class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ur" aria-pressed="false">اردو</button><button data-l="ar" aria-pressed="false">عربي</button></span>
+  </nav>
+ </div>
+</header>
+
+<section class="band"><div class="wrap">
+ <h1 data-k="title" data-h="1">Hadith of the Prophet <span class="pbuh">ﷺ</span></h1>
+ <p data-k="lead">Read the major collections in Arabic with a translation beside each hadith. Grades are shown as given by the scholars named in the source.</p>
+ <button class="btn ab" type="button" data-ab="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span data-k="about">About the compilers and translators</span></button>
+</div></section>
+
+<main class="wrap" id="shelfWrap">
+<section class="srch noprint" id="srch">
+ <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span data-k="sTitle">Search hadith by topic</span></h2>
+ <form class="srow" id="sForm">
+  <label class="q"><span data-k="sWords">Topic or words</span><input id="sQ" type="search" autocomplete="off" placeholder="divorce · طلاق · prayer · نماز"></label>
+  <label><span data-k="sIn">Search in</span><select id="sIn"></select></label>
+  <label><span data-k="book">Book</span><select id="sBook"></select></label>
+  <button class="btn p" type="submit" data-k="sGo">Search</button>
+ </form>
+ <div class="chips" id="sChips"></div>
+ <p class="shint" data-k="sHint">Tip: words with a space between them must all be in the hadith. Separate words with a comma to find any of them, for example: divorce, talaq.</p>
+</section>
+ <div class="shelf" id="shelf"></div>
+</main>
+<main class="wrap sres" id="sres" hidden></main>
+
+<div class="bar" id="bar" hidden>
+ <div class="wrap">
+  <button class="btn ab" type="button" data-ab="1" title="About the compilers and translators"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span data-k="aboutS">About</span></button>
+  <label><span data-k="book">Book</span><select id="hBook"></select></label>
+  <label><span data-k="lang">Translation</span><select id="hLang"></select></label>
+  <label><span data-k="lang2">Second translation</span><select id="hLang2"></select></label>
+  <label class="cw"><span data-k="chap">Chapter</span><select id="hChap"></select></label>
+  <label><span data-k="num">Hadith no.</span><input id="hNum" type="number" min="1" inputmode="numeric"></label>
+  <button class="btn" id="hGo" type="button" data-k="go">Go</button>
+  <span class="sp"></span>
+  <label><span data-k="find">Find in this chapter</span><input id="hQ" type="search"></label>
+  <button class="btn" id="hPrint" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span data-k="print">Print</span></button>
+ </div>
+</div>
+
+<div class="pbar" id="pbar"><button id="pGo" disabled>Print / Save as PDF</button><span id="pSt">Loading…</span><span class="tip">To save a PDF, choose "Save as PDF" as the printer.</span></div>
+<main class="wrap" id="view" hidden>
+ <div class="chead"><h2 id="cTitle"></h2><small id="cInfo"></small></div>
+ <p class="note" id="cNote" hidden></p>
+ <div class="list" id="list"></div>
+ <div class="pager noprint"><button class="btn" id="prevC" type="button"></button><button class="btn" id="nextC" type="button"></button></div>
+</main>
+
+<footer><div class="wrap">
+ <div data-k="src">Hadith texts and translations: the open Hadith API by Fawaz Ahmed (github.com/fawazahmed0/hadith-api, public domain). Grades are reproduced as they appear in that source.</div>
+ <div>© <span id="yr"></span> Quran Al-Meezan</div>
+</div></footer>
+
+<script>
+const SECS={"abudawud":[[1,"Purification (Kitab Al-Taharah)",1,390],[2,"Prayer (Kitab Al-Salat)",391,1160],[3,"The Book Of The Prayer For Rain (Kitab al-Istisqa')",1161,1197],[4,"Prayer (Kitab Al-Salat): Detailed Rules of Law about the Prayer during Journey",1198,1249],[5,"Prayer (Kitab Al-Salat): Voluntary Prayers",1250,1370],[6,"Prayer (Kitab Al-Salat): Detailed Injunctions about Ramadan",1371,1400],[7,"Prayer (Kitab Al-Salat): Prostration while reciting the Qur'an",1401,1415],[8,"Prayer (Kitab Al-Salat): Detailed Injunctions about Witr",1416,1555],[9,"Zakat (Kitab Al-Zakat)",1556,1700],[10,"The Book of Lost and Found Items",1701,1720],[11,"The Rites of Hajj (Kitab Al-Manasik Wa'l-Hajj)",1721,2045],[12,"Marriage (Kitab Al-Nikah)",2046,2174],[13,"Divorce (Kitab Al-Talaq)",2175,2312],[14,"Fasting (Kitab Al-Siyam)",2313,2476],[15,"Jihad (Kitab Al-Jihad)",2477,2787],[16,"Sacrifice (Kitab Al-Dahaya)",2788,2843],[17,"Game (Kitab Al-Said)",2844,2861],[18,"Wills (Kitab Al-Wasaya)",2862,2884],[19,"Shares of Inheritance (Kitab Al-Fara'id)",2885,2927],[20,"Tribute, Spoils, and Rulership (Kitab Al-Kharaj, Wal-Fai' Wal-Imarah)",2928,3088],[21,"Funerals (Kitab Al-Jana'iz)",3089,3241],[22,"Oaths and Vows (Kitab Al-Aiman Wa Al-Nudhur)",3242,3325],[23,"Commercial Transactions (Kitab Al-Buyu)",3326,3415],[24,"Wages (Kitab Al-Ijarah)",3416,3570],[25,"The Office of the Judge (Kitab Al-Aqdiyah)",3571,3640],[26,"Knowledge (Kitab Al-Ilm)",3641,3668],[27,"Drinks (Kitab Al-Ashribah)",3669,3735],[28,"Foods (Kitab Al-At'imah)",3736,3854],[29,"Medicine (Kitab Al-Tibb)",3855,3903],[30,"Divination and Omens (Kitab Al-Kahanah Wa Al-Tatayyur)",3904,3925],[31,"The Book of Manumission of Slaves",3926,3968],[32,"Dialects and Readings of the Qur'an (Kitab Al-Huruf Wa Al-Qira'at)",3969,4008],[33,"Hot Baths (Kitab Al-Hammam)",4009,4019],[34,"Clothing (Kitab Al-Libas)",4020,4158],[35,"Combing the Hair (Kitab Al-Tarajjul)",4159,4213],[36,"Signet-Rings (Kitab Al-Khatam)",4214,4239],[37,"Trials and Fierce Battles (Kitab Al-Fitan Wa Al-Malahim)",4240,4278],[38,"The Promised Deliverer (Kitab Al-Mahdi)",4279,4290],[39,"Battles (Kitab Al-Malahim)",4291,4350],[40,"Prescribed Punishments (Kitab Al-Hudud)",4351,4493],[41,"Types of Blood-Wit (Kitab Al-Diyat)",4494,4595],[42,"Model Behavior of the Prophet (Kitab Al-Sunnah)",4596,4772],[43,"General Behavior (Kitab Al-Adab)",4773,5274]],"bukhari":[[1,"Revelation",1,7],[2,"Belief",8,58],[3,"Knowledge",59,134],[4,"Ablutions (Wudu')",135,247],[5,"Bathing (Ghusl)",248,293],[6,"Menstrual Periods",294,333],[7,"Rubbing hands and feet with dust (Tayammum)",334,348],[8,"Prayers (Salat)",349,520],[9,"Times of the Prayers",522,602],[10,"Call to Prayers (Adhaan)",603,875],[11,"Friday Prayer",876,941],[12,"Fear Prayer",942,947],[13,"The Two Festivals (Eids)",948,989],[14,"Witr Prayer",990,1004],[15,"Invoking Allah for Rain (Istisqaa)",1005,1039],[16,"Eclipses",1040,1066],[17,"Prostration During Recital of Qur'an",1067,1079],[18,"Shortening the Prayers (At-Taqseer)",1080,1119],[19,"Prayer at Night (Tahajjud)",1120,1187],[20,"Virtues of Prayer at Masjid Makkah and Madinah",1188,1197],[21,"Actions while Praying",1198,1223],[22,"Forgetfulness in Prayer",1224,1236],[23,"Funerals (Al-Janaa'iz)",1237,1394],[24,"Obligatory Charity Tax (Zakat)",1395,1512],[25,"Hajj (Pilgrimage)",1513,1772],[26,"`Umrah (Minor pilgrimage)",1773,1805],[27,"Pilgrims Prevented from Completing the Pilgrimage",1806,1820],[28,"Penalty of Hunting while on Pilgrimage",1821,1866],[29,"Virtues of Madinah",1867,1890],[30,"Fasting",1891,2007],[31,"Praying at Night in Ramadaan (Taraweeh)",2008,2013],[32,"Virtues of the Night of Qadr",2014,2024],[33,"Retiring to a Mosque for Remembrance of Allah (I'tikaf)",2025,2046],[34,"Sales and Trade",2047,2238],[35,"Sales in which a Price is paid for Goods to be Delivered Later (As-Salam)",2239,2256],[36,"Shuf'a",2257,2259],[37,"Hiring",2260,2286],[38,"Transferance of a Debt from One Person to Another (Al-Hawaala)",2287,2289],[39,"Kafalah",2290,2298],[40,"Representation, Authorization, Business by Proxy",2299,2319],[41,"Agriculture",2320,2350],[42,"Distribution of Water",2351,2383],[43,"Loans, Payment of Loans, Freezing of Property, Bankruptcy",2385,2409],[44,"Khusoomaat",2410,2425],[45,"Lost Things Picked up by Someone (Luqatah)",2426,2439],[46,"Oppressions",2440,2482],[47,"Partnership",2483,2507],[48,"Mortgaging",2508,2515],[49,"Manumission of Slaves",2517,2559],[50,"Makaatib",2560,2565],[51,"Gifts",2566,2636],[52,"Witnesses",2637,2689],[53,"Peacemaking",2690,2710],[54,"Conditions",2712,2737],[55,"Wills and Testaments (Wasaayaa)",2738,2781],[56,"Fighting for the Cause of Allah (Jihaad)",2782,3090],[57,"One-fifth of Booty to the Cause of Allah (Khumus)",3091,3155],[58,"Jizyah and Mawaada'ah",3157,3189],[59,"Beginning of Creation",3190,3325],[60,"Prophets",3326,3488],[61,"Virtues and Merits of the Prophet (pbuh) and his Companions",3489,3648],[62,"Companions of the Prophet",3649,3775],[63,"Merits of the Helpers in Madinah (Ansaar)",3776,3948],[64,"Military Expeditions led by the Prophet (pbuh) (Al-Maghaazi)",3949,4473],[65,"Prophetic Commentary on the Qur'an (Tafseer of the Prophet (pbuh))",4474,4977],[66,"Virtues of the Qur'an",4979,5062],[67,"Wedlock, Marriage (Nikaah)",5063,5250],[68,"Divorce",5251,5350],[69,"Supporting the Family",5351,5372],[70,"Food, Meals",5373,5466],[71,"Sacrifice on Occasion of Birth (`Aqiqa)",5467,5474],[72,"Hunting, Slaughtering",5475,5544],[73,"Al-Adha Festival Sacrifice (Adaahi)",5545,5574],[74,"Drinks",5575,5639],[75,"Patients",5640,5677],[76,"Medicine",5678,5782],[77,"Dress",5783,5969],[78,"Good Manners and Form (Al-Adab)",5970,6226],[79,"Asking Permission",6227,6303],[80,"Invocations",6304,6411],[81,"To make the Heart Tender (Ar-Riqaq)",6412,6593],[82,"Divine Will (Al-Qadar)",6594,6620],[83,"Oaths and Vows",6621,6707],[84,"Expiation for Unfulfilled Oaths",6708,6722],[85,"Laws of Inheritance (Al-Faraa'id)",6723,6771],[86,"Limits and Punishments set by Allah (Hudood)",6772,6860],[87,"Blood Money (Ad-Diyat)",6861,6917],[88,"Apostates",6918,6939],[89,"(Statements made under) Coercion",6940,6952],[90,"Tricks",6953,6981],[91,"Interpretation of Dreams",6982,7047],[92,"Afflictions and the End of the World",7048,7136],[93,"Judgments (Ahkaam)",7137,7225],[94,"Wishes",7226,7245],[95,"Accepting Information Given by a Truthful Person",7246,7267],[96,"Holding Fast to the Qur'an and Sunnah",7268,7370],[97,"Oneness, Uniqueness of Allah (Tawheed)",7371,7563]],"ibnmajah":[[0,"The Book of the Sunnah",1,266],[1,"The Book of Purification and its Sunnah",267,666],[2,"The Book of the Prayer",667,705],[3,"The Book of the Adhan and the Sunnah Regarding It",706,734],[4,"The Book On The Mosques And The Congregations",735,802],[5,"Establishing the Prayer and the Sunnah Regarding Them",803,1432],[6,"Chapters Regarding Funerals",1433,1637],[7,"Fasting",1638,1782],[8,"The Chapters Regarding Zakat",1783,1844],[9,"The Chapters on Marriage",1845,2015],[10,"The Chapters on Divorce",2016,2477],[11,"The Chapters on Expiation",2090,2136],[12,"The Chapters on Business Transactions",2137,2307],[13,"The Chapters on Rulings",2308,2374],[14,"The Chapters on Gifts",2375,2389],[15,"The Chapters on Charity",2390,2528],[16,"The Chapters on Pawning",2436,2491],[17,"The Chapters on Pre-emption",2492,2501],[18,"The Chapters on Lost Property",2502,2511],[19,"The Chapters on Manumission (of Slaves)",2512,2532],[20,"The Chapters on Legal Punishments",2533,2614],[21,"The Chapters on Blood Money",2615,2694],[22,"The Chapters on Wills",2695,2718],[23,"Chapters on Shares of Inheritance",2719,2752],[24,"The Chapters on Jihad",2753,2881],[25,"Chapters on Hajj Rituals",2882,3119],[26,"Chapters on Sacrifices",3120,3161],[27,"Chapters on Slaughtering",3162,3199],[28,"Chapters on Hunting",3200,3250],[29," Chapters on Food",3251,3370],[30,"Chapters on Drinks",3371,3435],[31,"Chapters on Medicine",3436,3549],[32,"Chapters on Dress",3550,3656],[33,"Etiquette",3657,3826],[34,"Supplication",3827,3892],[35,"Interpretation of Dreams",3893,3926],[36,"Tribulations",3927,4099],[37,"Zuhd",4100,4341]],"malik":[[1,"The Times of Prayer",1,31],[2,"Purity",32,145],[3,"Prayer",146,221],[4,"Forgetfulness in Prayer",222,224],[5,"Jumu'a",225,245],[6,"Prayer in Ramadan",246,253],[7,"Tahajjud",254,286],[8,"Prayer in Congregation",287,325],[9,"Shortening the Prayer",326,427],[10,"The Two 'Ids",428,440],[11,"The Fear Prayer",441,444],[12,"The Eclipse Prayer",445,448],[13,"Asking for Rain",449,454],[14,"The Qibla",455,469],[15,"The Qur'an",470,519],[16,"Burials",520,577],[17,"Zakat",578,629],[18,"Fasting",630,689],[19,"I'tikaf in Ramadan",690,704],[20,"Hajj",705,957],[21,"Jihad",959,1008],[22,"Vows and Oaths",1009,1027],[23,"Sacrificial Animals",1028,1041],[24,"Slaughtering Animals",1042,1051],[25,"Game",1052,1066],[26,"The 'Aqiqa",1067,1073],[27,"Fara'id",1074,1089],[28,"Marriage",1091,1149],[29,"Divorce",1150,1271],[30,"Suckling",1272,1289],[31,"Business Transactions",1290,1385],[32,"Qirad",1386,1387],[33,"Sharecropping",1388,1389],[34,"Renting Land",1390,1394],[35,"Pre-emption in Property",1395,1398],[36,"Judgements",1399,1454],[37,"Wills and Testaments",1455,1463],[38,"Setting Free and Wala'",1464,1488],[39,"The Mukatab",1489,1496],[40,"The Mudabbar",1497,1499],[41,"Hudud",1500,1536],[42,"Drinks",1537,1551],[43,"Blood-Money",1552,1595],[44,"The Oath of Qasama",1596,1597],[45,"Madina",1598,1622],[46,"The Decree",1623,1632],[47,"Good Character",1633,1650],[48,"Dress",1651,1670],[49,"The Description of the Prophet, may Allah Bless Him and Grant Him Peace",1671,1710],[50,"The Evil Eye",1711,1729],[51,"Hair",1730,1746],[52,"Visions",1747,1755],[53,"Greetings",1756,1762],[54,"General Subjects",1763,1807],[55,"The Oath of Allegiance",1808,1810],[56,"Speech",1811,1838],[57,"Jahannam",1839,1840],[58,"Sadaqa",1841,1855],[59,"Knowledge",1856,1856],[60,"The Supplication of the Unjustly Wronged",1857,1857],[61,"The Names of the Prophet, may Allah Bless Him and Grant Him Peace",1858,1858]],"muslim":[[0,"Introduction",1,92],[1,"The Book of Faith",93,533],[2,"The Book of Purification",534,678],[3,"The Book of Menstruation",679,836],[4,"The Book of Prayers ",837,1160],[5,"The Book of Mosques and Places of Prayer",1161,1569],[6,"The Book of Prayer - Travellers",1570,1950],[7,"The Book of Prayer - Friday",1951,2043],[8,"The Book of Prayer - Two Eids",2044,2069],[9,"The Book of Prayer - Rain",2070,2088],[10,"The Book of Prayer - Eclipses",2089,2122],[11,"The Book of Prayer - Funerals",2123,2262],[12,"The Book of Zakat",2263,2494],[13,"The Book of Fasting ",2495,2779],[14,"The Book of I'tikaf",2780,2790],[15,"The Book of Pilgrimage",2791,3397],[16,"The Book of Marriage",388,3567],[17,"The Book of Suckling",3568,3651],[18,"The Book of Divorce ",3652,3742],[19,"The Book of Invoking Curses",3743,3769],[20,"The Book of Emancipating Slaves",3770,3800],[21,"The Book of Transactions",3801,3961],[22,"The Book of Musaqah",3962,4139],[23,"The Book of the Rules of Inheritance",4140,4162],[24,"The Book of Gifts",4163,4203],[25,"The Book of Wills",4204,4234],[26,"The Book of Vows",4235,4253],[27,"The Book of Oaths",4254,4341],[28,"The Book of Oaths, Muharibin, Qasas (Retaliation), and Diyat (Blood Money)",4342,4397],[29,"The Book of Legal Punishments",4398,4469],[30,"The Book of Judicial Decisions",4470,4497],[31,"The Book of Lost Property",4498,4518],[32,"The Book of Jihad and Expeditions",4519,4700],[33,"The Book on Government",4701,4967],[34,"The Book of Hunting, Slaughter, and what may be Eaten",4972,5063],[35,"The Book of Sacrifices",5064,5126],[36,"The Book of Drinks",5114,5383],[37,"The Book of Clothes and Adornment",5385,5585],[38,"The Book of Manners and Etiquette",5586,5645],[39,"The Book of Greetings",5646,5861],[40,"The Book Concerning the Use of Correct Words",5862,5884],[41,"The Book of Poetry",5887,5896],[42,"The Book of Dreams",5897,5937],[43,"The Book of Virtues",384,6168],[44,"The Book of the Merits of the Companions",6169,6499],[45,"The Book of Virtue, Enjoining Good Manners, and Joining of the Ties of Kinship",6500,6722],[46,"The Book of Destiny",6723,6774],[47,"The Book of Knowledge",6775,6804],[48,"The Book Pertaining to the Remembrance of Allah, Supplication, Repentance and Seeking Forgiveness ",6805,6936],[49,"The Book of Heart-Melting Traditions",6937,6951],[50,"The Book of Repentance",6952,7023],[51,"Characteristics of The Hypocrites And Rulings Concerning Them",7024,7044],[52,"Characteristics of the Day of Judgment, Paradise, and Hell",7045,7129],[53,"The Book of Paradise, its Description, its Bounties and its Inhabitants",7130,7234],[54,"The Book of Tribulations and Portents of the Last Hour",7235,7416],[55,"The Book of Zuhd and Softening of Hearts ",7417,7522],[56,"The Book of Commentary on the Qur'an",7523,7563]],"nasai":[[1,"The Book of Purification",1,324],[2,"The Book of Water",325,347],[3,"The Book of Menstruation and Istihadah",348,395],[4,"The Book of Ghusl and Tayammum",396,447],[5,"The Book of Salah",448,493],[6,"The Book of the Times (of Prayer)",494,625],[7,"The Book of the Adhan (The Call to Prayer)",626,687],[8,"The Book of the Masjids",688,741],[9,"The Book of the Qiblah",742,776],[10,"The Book of Leading the Prayer (Al-Imamah)",777,875],[11,"The Book of the Commencement of the Prayer",876,1028],[12,"The Book of The At-Tatbiq (Clasping One's Hands Together)",1029,1178],[13,"The Book of Forgetfulness (In Prayer)",1179,1366],[14,"The Book of Jumu'ah (Friday Prayer)",1367,1432],[15,"The Book of Shortening the Prayer When Traveling",1433,1458],[16,"The Book of Eclipses",1459,1503],[17,"The Book of Praying for Rain (Al-Istisqa')",1504,1528],[18,"The Book of the Fear Prayer",1529,1555],[19,"The Book of the Prayer for the Two 'Eids",1556,1597],[20,"The Book of Qiyam Al-Lail (The Night Prayer) and Voluntary Prayers During the Day",1598,1817],[21,"The Book of Funerals",1818,2089],[22,"The Book of Fasting",2090,2434],[23,"The Book of Zakah",2435,2618],[24,"The Book of Hajj",2619,3084],[25,"The Book of Jihad",3085,3195],[26,"The Book of Marriage",3196,3388],[27,"The Book of Divorce",3389,3560],[28,"The Book of Horses, Races and Shooting",3561,3593],[29,"The Book of Endowments",3594,3610],[30,"The Book of Wills",3611,3671],[31,"The Book of Presents",3672,3687],[32,"The Book of Gifts",3688,3705],[33,"The Book of ar-Ruqba",3706,3719],[34,"The Book of 'Umra",3720,3760],[35,"The Book of Agriculture",3761,3856],[36,"The Book of the Kind Treatment of Women",3939,3965],[37,"The Book of Fighting [The Prohibition of Bloodshed]",3966,4132],[38,"The Book of Distribution of Al-Fay'",4133,4148],[39,"The Book of al-Bay'ah",4149,4211],[40,"The Book of al-'Aqiqah",4212,4221],[41,"The Book of al-Fara' and al-'Atirah",4222,4262],[42,"The Book of Hunting and Slaughtering",4263,4360],[43,"The Book of ad-Dahaya (Sacrifices)",4361,4448],[44,"The Book of Financial Transactions",4449,4705],[45,"The Book of Oaths (qasamah), Retaliation and Blood Money",4706,4869],[46,"The Book of Cutting off the Hand of the Thief",4870,4984],[47,"The Book Of Faith and its Signs",4985,5039],[48,"The Book of Adornment",5040,5378],[49,"The Book of the Etiquette of Judges",5379,5427],[50,"The Book of Seeking Refuge with Allah",5428,5539],[51,"The Book of Drinks",5540,5758]],"tirmidhi":[[1,"The Book on Purification",1,148],[2,"The Book on Salat (Prayer)",149,451],[3,"The Book on Al-Witr",452,487],[4,"The Book on the Day of Friday",488,529],[5,"The Book on the Two Eids",530,543],[6,"The Book on Traveling",544,616],[7,"The Book on Zakat",617,681],[8,"The Book on Fasting",682,808],[9,"The Book on Hajj",809,964],[10,"The Book on Jana''iz (Funerals)",965,1079],[11,"The Book on Marriage",1080,1145],[12,"The Book on Suckling",1146,1174],[13,"The Book on Divorce and Li'an",1175,1204],[14,"The Book on Business",1205,1321],[15,"The Chapters On Judgements From The Messenger of Allah",1322,1385],[16,"The Book on Blood Money",1386,1422],[17,"The Book on Legal Punishments (Al-Hudud)",1423,1463],[18,"The Book on Hunting",1464,1492],[19,"The Book on Sacrifices",1493,1523],[20,"The Book on Vows and Oaths",1524,1547],[21,"The Book on Military Expeditions",1548,1618],[22,"The Book on Virtues of Jihad",1619,1669],[23,"The Book on Jihad",1670,1719],[24,"The Book on Clothing",1720,1787],[25,"The Book on Food",1788,1860],[26,"The Book on Drinks",1861,1896],[27,"Chapters on Righteousness And Maintaining Good Relations With Relatives",1897,2035],[28,"Chapters on Medicine",2036,2089],[29,"Chapters On Inheritance",2090,2115],[30,"Chapters On Wasaya (Wills and Testament)",2116,2124],[31,"Chapters On Wala' And Gifts",2125,2132],[32,"Chapters On Al-Qadar",2133,2298],[33,"Chapters On Al-Fitan",2158,2269],[34,"Chapters On Dreams",2270,2294],[35,"Chapters On Witnesses",2295,2303],[36,"Chapters On Zuhd",2304,2414],[37,"Chapters on the description of the Day of Judgement, Ar-Riqaq, and Al-Wara'",2415,2522],[38,"Chapters on the description of Paradise",2523,2735],[39,"The Book on the Description of Hellfire",2573,2795],[40,"The Book on Faith",2606,2644],[41,"Chapters on Knowledge",2645,2687],[42,"Chapters on Seeking Permission",2688,2734],[43,"Chapters on Manners",2736,2858],[44,"Chapters on Parables",2859,2874],[45,"Chapters on The Virtues of the Qur'an",2875,2926],[46,"Chapters on Recitation",2927,2949],[47,"Chapters on Tafsir",2950,3723],[48,"Chapters on Supplication",3370,3604.1],[49,"Chapters on Virtues",3605,3956]],"nawawi":[[1,"Forty Hadith of an-Nawawi",1,42]],"qudsi":[[1,"Forty Hadith Qudsi",1,40]],"dehlawi":[[1,"Forty Hadith of Shah Waliullah Dehlawi",1,40]]};
+const PXL={"en": {"arabic": "Arabic text", "bold": "Bold", "regular": "Regular", "dl": "Download PDF", "share": "Share PDF", "making": "Making the PDF… part {i} of {n}", "saved": "PDF downloaded. You will find it in your Downloads folder.", "noShare": "This browser cannot share files directly, so the PDF was downloaded. You can attach it in:", "email": "Email", "mailBody": "Please find the PDF attached (made with Quran Al-Meezan).", "err": "Could not make the PDF. Check your internet connection and try again, or use Print / Save as PDF.", "savedApp": "PDF saved: {f}", "sharedApp": "PDF saved and its folder opened: {f}. Now drag it into WhatsApp, or attach it to an email:"}, "ur": {"arabic": "عربی متن", "bold": "موٹا (بولڈ)", "regular": "سادہ", "dl": "پی ڈی ایف ڈاؤن لوڈ", "share": "پی ڈی ایف شیئر کریں", "making": "پی ڈی ایف بن رہی ہے… حصہ {i} از {n}", "saved": "پی ڈی ایف ڈاؤن لوڈ ہو گئی۔ یہ آپ کے Downloads فولڈر میں ملے گی۔", "noShare": "یہ براؤزر فائل براہِ راست شیئر نہیں کر سکتا، اس لیے پی ڈی ایف ڈاؤن لوڈ کر دی گئی ہے۔ آپ اسے یہاں منسلک کر سکتے ہیں:", "email": "ای میل", "mailBody": "پی ڈی ایف منسلک ہے (قرآن المیزان سے بنائی گئی)۔", "err": "پی ڈی ایف نہیں بن سکی۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں، یا پرنٹ / Save as PDF استعمال کریں۔", "savedApp": "پی ڈی ایف محفوظ ہو گئی: {f}", "sharedApp": "پی ڈی ایف محفوظ ہو گئی اور اس کا فولڈر کھل گیا: {f}۔ اب اسے واٹس ایپ میں کھینچ کر ڈالیں یا ای میل کے ساتھ منسلک کریں:"}, "ar": {"arabic": "النص العربي", "bold": "عريض", "regular": "عادي", "dl": "تنزيل PDF", "share": "مشاركة PDF", "making": "جارٍ إنشاء ملف PDF… الجزء {i} من {n}", "saved": "تم تنزيل ملف PDF، وستجده في مجلد التنزيلات.", "noShare": "لا يستطيع هذا المتصفح مشاركة الملفات مباشرة، لذا تم تنزيل ملف PDF. يمكنك إرفاقه في:", "email": "البريد", "mailBody": "مرفق ملف PDF (من قرآن الميزان).", "err": "تعذّر إنشاء ملف PDF. تحقق من الإنترنت وحاول مجددًا، أو استخدم الطباعة / Save as PDF.", "savedApp": "تم حفظ ملف PDF: {f}", "sharedApp": "تم حفظ ملف PDF وفُتح مجلده: {f}. اسحبه الآن إلى واتساب أو أرفقه برسالة بريد:"}},PX_LIB=["https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js", "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"];
+function printExtras(){if(window.__px)return;window.__px=1;/* Quran Al-Meezan print extras: Arabic weight switch, Download PDF, Share PDF.
+   Runs inside a print preview. C = {bar, doc, paper, name, title, bold, avoid, lib:[url,url], L:{...}} */
+(function(C){
+ var bar=document.querySelector(C.bar);if(!bar)return;
+ var css='.px{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}.px label{display:inline-flex;align-items:center;gap:6px;font:600 13px Inter,"Noto Naskh Arabic",sans-serif}'+
+  '.px select{min-height:36px;border-radius:8px;border:1px solid #c9b98e;background:#fff;padding:0 8px;font:600 13px Inter,sans-serif}'+
+  '.px button{min-height:38px;border:0;border-radius:9px;padding:0 14px;font:700 14px Inter,"Noto Naskh Arabic",sans-serif;cursor:pointer;background:#fff;color:#173d2a}'+
+  '.px button.sh{background:#25a35a;color:#fff}.px button[disabled]{opacity:.6;cursor:wait}'+
+  '.pxm{flex-basis:100%;font:600 13px Inter,"Noto Naskh Arabic",sans-serif;color:#fff7dd;display:none}.pxm a{color:#fff;font-weight:700;margin-inline-start:10px}'+
+  'body.thin .ar,body.thin .flow,body.thin .far,body.thin .hc .ar{font-weight:400!important;font-synthesis:none!important}'+
+  '@media print{.px,.pxm{display:none!important}}';
+ var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+ var box=document.createElement('span');box.className='px';
+ box.innerHTML='<label><span>'+C.L.arabic+'</span><select id="pxW"><option value="b">'+C.L.bold+'</option><option value="r">'+C.L.regular+'</option></select></label>'+
+  '<button id="pxD" type="button">⬇ '+C.L.dl+'</button><button id="pxS" class="sh" type="button">⤴ '+C.L.share+'</button>';
+ bar.insertBefore(box,bar.children[1]||null);
+ var msg=document.createElement('div');msg.className='pxm';bar.appendChild(msg);
+ var W=document.getElementById('pxW'),D=document.getElementById('pxD'),S=document.getElementById('pxS');
+ var w0=C.bold===false?'r':'b';try{w0=localStorage.getItem('alMeezanPrintWeight')||w0}catch(e){}
+ W.value=w0;document.body.classList.toggle('thin',w0==='r');
+ W.onchange=function(){document.body.classList.toggle('thin',W.value==='r');try{localStorage.setItem('alMeezanPrintWeight',W.value)}catch(e){}};
+ function say(t,html){msg.style.display=t?'block':'none';msg[html?'innerHTML':'textContent']=t||''}
+ var lib=null;
+ function load(){if(window.html2pdf)return Promise.resolve();if(lib)return lib;
+  lib=new Promise(function(res,rej){var i=0;(function next(){if(i>=C.lib.length)return rej(new Error('lib'));var s=document.createElement('script');s.src=C.lib[i++];s.onload=res;s.onerror=function(){s.remove();next()};document.head.appendChild(s)})()});
+  lib.catch(function(){lib=null});return lib}
+ /* lay the document out page by page (blocks are not split unless one is taller than a page), draw each page, add it to the PDF */
+ var MMS={a4:[210,297],letter:[215.9,279.4],a5:[148,210]};
+ function fixSvg(src,dst){var A=[].slice.call(src.querySelectorAll?src.querySelectorAll('svg'):[]),B=[].slice.call(dst.querySelectorAll?dst.querySelectorAll('svg'):[]);
+  if(src.tagName&&src.tagName.toLowerCase()==='svg'){A.unshift(src);B.unshift(dst)}
+  A.forEach(function(s,i){var d=B[i];if(!d)return;var r=s.getBoundingClientRect(),col=getComputedStyle(s).color||'#000';
+   d.setAttribute('width',Math.max(1,Math.round(r.width)));d.setAttribute('height',Math.max(1,Math.round(r.height)));
+   [d].concat([].slice.call(d.querySelectorAll('*'))).forEach(function(e){['fill','stroke'].forEach(function(k){if(e.getAttribute(k)==='currentColor')e.setAttribute(k,col)})});
+   if(!d.getAttribute('fill')&&!d.querySelector('[fill]'))d.setAttribute('fill',col)})}
+ function paginate(root,wd,pageH){
+  var list=[];
+  (function walk(el,path){for(var i=0;i<el.children.length;i++){var c=el.children[i];if(c.offsetHeight===0)continue;
+   if(c.offsetHeight>pageH*0.8&&c.children.length>1)walk(c,path.concat([c]));else list.push({n:c,p:path})}})(root,[]);
+  var meas=document.createElement('div');meas.className=root.className;meas.style.cssText='position:absolute;left:-20000px;top:0;width:'+wd+'px;background:#fff';
+  document.body.appendChild(meas);
+  var wraps=list.map(function(b){var node=b.n.cloneNode(true),wrap=node;fixSvg(b.n,node);for(var k=b.p.length-1;k>=0;k--){var x=b.p[k].cloneNode(false);x.appendChild(wrap);wrap=x}var cell=document.createElement('div');cell.style.cssText='display:flow-root';cell.appendChild(wrap);meas.appendChild(cell);return cell});
+  var pages=[],cur=[],used=0;
+  wraps.forEach(function(w){var h=w.getBoundingClientRect().height;
+   if(cur.length&&used+h>pageH){pages.push(cur);cur=[];used=0}
+   cur.push(w);used+=h;if(h>pageH){pages.push(cur);cur=[];used=0}});
+  if(cur.length)pages.push(cur);
+  return {meas:meas,pages:pages.map(function(ws){var box=document.createElement('div');box.className=root.className;box.style.cssText='width:'+wd+'px;background:#fff';ws.forEach(function(w){box.appendChild(w)});return box})}}
+ function makePdf(){
+  return load().then(function(){
+   var root=document.querySelector(C.doc),sz=MMS[C.paper]||MMS.a4,M=[10,10,12,10],W=sz[0]-M[1]-M[3],H=sz[1]-M[0]-M[2];
+   var px=96/25.4,wd=Math.round(W*px),pageH=Math.floor(H*px);
+   var L=paginate(root,wd,pageH),pages=L.pages,n=pages.length;
+   var opt={margin:M,image:{type:'jpeg',quality:0.88},html2canvas:{scale:1.7,useCORS:true,backgroundColor:'#ffffff',logging:false},jsPDF:{unit:'mm',format:C.paper||'a4',orientation:'portrait'},pagebreak:{mode:[]}};
+   var blank=document.createElement('div');blank.style.cssText='width:'+wd+'px;height:10px';
+   var pdf,first=true;
+   function put(canvas){
+    var cw=canvas.width,ch=canvas.height,hmm=ch/cw*W;
+    if(hmm<=H+0.5){if(!first)pdf.addPage();first=false;pdf.addImage(canvas.toDataURL('image/jpeg',0.88),'JPEG',M[3],M[0],W,hmm);return}
+    var slice=Math.floor(H/W*cw);
+    for(var y=0;y<ch;y+=slice){var hh=Math.min(slice,ch-y),c2=document.createElement('canvas');c2.width=cw;c2.height=hh;
+     var g=c2.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,hh);g.drawImage(canvas,0,y,cw,hh,0,0,cw,hh);
+     if(!first)pdf.addPage();first=false;pdf.addImage(c2.toDataURL('image/jpeg',0.88),'JPEG',M[3],M[0],W,hh/cw*W)}}
+   return html2pdf().set(opt).from(blank).toPdf().get('pdf').then(function(p){pdf=p;
+    var i=0;function next(){if(i>=n)return Promise.resolve();say(C.L.making.replace('{i}',i+1).replace('{n}',n));
+     var pg=pages[i++];return html2pdf().set(opt).from(pg).toCanvas().get('canvas').then(function(cv){put(cv);return next()})}
+    return next()}).then(function(){L.meas.remove();return pdf.output('blob')},function(e){L.meas.remove();throw e})})}
+ function busy(b){D.disabled=S.disabled=W.disabled=b}
+ function fname(){return (C.name||'Quran-Al-Meezan').replace(/[\\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,90)+'.pdf'}
+ function save(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
+ var Q=window.QAM||(function(){try{return window.opener&&window.opener.QAM}catch(e){return null}})(),NAT=Q&&Q.savePDF;
+ function natOpt(){return {name:fname(),paper:C.paper||'a4',title:document.title}}
+ if(NAT){
+  D.onclick=function(){busy(true);Q.savePDF(natOpt()).then(function(r){say(r&&r.path?C.L.savedApp.replace('{f}',r.path):'')}).catch(function(){say(C.L.err)}).then(function(){busy(false)})};
+  S.onclick=function(){busy(true);Q.sharePDF(natOpt()).then(function(r){if(r&&r.path)say(C.L.sharedApp.replace('{f}',r.path)+links(),true)}).catch(function(){say(C.L.err)}).then(function(){busy(false)})};
+ }else{
+ D.onclick=function(){busy(true);makePdf().then(function(b){save(b);say(C.L.saved)}).catch(function(e){say(C.L.err)}).then(function(){busy(false)})};
+ S.onclick=function(){busy(true);makePdf().then(function(b){
+   var f=new File([b],fname(),{type:'application/pdf'});
+   if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:C.title||fname(),text:C.title||''}).then(function(){say('')},function(e){if(e&&e.name==='AbortError')say('');else{save(b);say(C.L.noShare+links(),true)}});
+   save(b);say(C.L.noShare+links(),true)}).catch(function(){say(C.L.err)}).then(function(){busy(false)})};
+ }
+ function links(){var t=encodeURIComponent(C.title||'Quran Al-Meezan');
+  return ' <a href="https://wa.me/?text='+t+'" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject='+t+'&body='+encodeURIComponent(C.L.mailBody)+'">'+C.L.email+'</a>'}
+})({bar:'#pbar',doc:'#list',paper:'a4',name:document.title,title:document.title,bold:true,avoid:['.hc','h2','.ph1','.pcred'],lib:PX_LIB,L:PXL[L]||PXL.en});
+}
+const BOOKS=[
+ ['bukhari','صحيح البخاري','Sahih al-Bukhari','صحیح بخاری'],
+ ['muslim','صحيح مسلم','Sahih Muslim','صحیح مسلم'],
+ ['abudawud','سنن أبي داود','Sunan Abu Dawud','سنن ابو داود'],
+ ['tirmidhi','جامع الترمذي','Jami at-Tirmidhi','جامع ترمذی'],
+ ['nasai','سنن النسائي','Sunan an-Nasai','سنن نسائی'],
+ ['ibnmajah','سنن ابن ماجه','Sunan Ibn Majah','سنن ابن ماجہ'],
+ ['malik','موطأ مالك','Muwatta Malik','موطا امام مالک'],
+ ['nawawi','الأربعون النووية','Forty Hadith of an-Nawawi','اربعین نووی'],
+ ['qudsi','الأحاديث القدسية','Forty Hadith Qudsi','چالیس احادیثِ قدسیہ'],
+ ['dehlawi','الأربعون للدهلوي','Forty Hadith of Shah Waliullah','اربعین شاہ ولی اللہ']];
+const LANGS={urd:['ur','Urdu','اردو','الأردية'],eng:['en','English','انگریزی','الإنجليزية'],ben:['bn','Bengali','بنگالی','البنغالية'],fra:['fr','French','فرانسیسی','الفرنسية'],ind:['id','Indonesian','انڈونیشیائی','الإندونيسية'],rus:['ru','Russian','روسی','الروسية'],tam:['ta','Tamil','تمل','التاميلية'],tur:['tr','Turkish','ترکی','التركية']};
+const AVAIL={bukhari:'urd eng ben fra ind rus tam tur',muslim:'urd eng ben fra ind rus tam tur',abudawud:'urd eng ben fra ind rus tur',tirmidhi:'urd eng ben ind tur',nasai:'urd eng ben fra ind tur',ibnmajah:'urd eng ben fra ind tur',malik:'urd eng ben fra ind tur',nawawi:'eng ben fra tur',qudsi:'eng fra',dehlawi:'eng fra'};
+const T={
+ en:{sTitle:'Search hadith by topic',sWords:'Topic or words',sIn:'Search in',sGo:'Search',sHint:'Tip: words with a space between them must all be in the hadith. Separate words with a comma to find any of them, for example: divorce, talaq.',sAuto:'Automatic (English or Urdu, by the letters you type)',sTr:'{l} translation',sAra:'Arabic text',sAll:'All books',sLoading:'Searching {b} ({i} of {n})…',sFirst:'The first search downloads each book once (a few MB each); later searches are instant.',sFound:'{n} hadith in {b} books for “{q}”',sFoundP:'{n} hadith in {b} books',sCopy:'Copy hadith numbers',sCopied:'Copied',sPrint:'Print / Save as PDF',sClose:'Close search',sFail:'Could not load:',sChaps:'Chapters on this topic',sOpen:'Open',sNone:'No hadith found. Try another word, or search in another language.',sHadiths:'Hadith that mention it',sMore:'Show more ({n} left)',sMax:'{n} hadith found. Please print up to 400 at a time: choose one book above first, or use more exact words.',nHome:'Home',nQuran:'Quran',nHadith:'Hadith',title:'Hadith of the Prophet ﷺ',lead:'Read the major collections in Arabic with a translation beside each hadith. Grades are shown as given by the scholars named in the source.',book:'Book',lang:'Translation',chap:'Chapter',num:'Hadith no.',go:'Go',find:'Find in this chapter',print:'Print',arOnly:'Arabic only',hadiths:'hadiths',chapters:'chapters',transl:'translations',lang2:'Second translation',noneL:'None',about:'About the compilers and translators',aboutS:'About',aboutT:'Compilers and translators',grC:'Compilers of the books',grT:'Translators',loading:'Loading…',err:'Could not load this chapter. Check your internet connection.',retry:'Try again',prev:'Previous chapter',next:'Next chapter',none:'No hadith in this chapter matches your search.',notFound:'Hadith {n} was not found in this book.',chapterN:'Chapter',noTr:'No {l} translation of this hadith in the source.',
+  src:'Hadith texts and translations: the open Hadith API by Fawaz Ahmed (github.com/fawazahmed0/hadith-api, public domain). Grades are reproduced as they appear in that source.',namesEn:'Chapter names are available in English only.'},
+ ur:{sTitle:'موضوع کے لحاظ سے حدیث تلاش کریں',sWords:'موضوع یا الفاظ',sIn:'کس میں تلاش کریں',sGo:'تلاش کریں',sHint:'مشورہ: جن الفاظ کے درمیان خالی جگہ ہو، وہ سب حدیث میں ہونے چاہییں۔ ان میں سے کوئی ایک لفظ ڈھونڈنے کے لیے کاما لگائیں، مثلاً: طلاق, نکاح',sAuto:'خودکار (آپ کے حروف کے مطابق اردو یا انگریزی)',sTr:'{l} ترجمہ',sAra:'عربی متن',sAll:'تمام کتابیں',sLoading:'{b} میں تلاش ({i} از {n})…',sFirst:'پہلی تلاش میں ہر کتاب ایک بار ڈاؤن لوڈ ہوتی ہے (چند MB)؛ اس کے بعد تلاش فوراً ہوتی ہے۔',sFound:'“{q}” کے لیے {b} کتابوں میں {n} احادیث',sFoundP:'{b} کتابوں میں {n} احادیث',sCopy:'حدیث نمبر کاپی کریں',sCopied:'کاپی ہو گیا',sPrint:'پرنٹ / PDF',sClose:'تلاش بند کریں',sFail:'یہ کتابیں لوڈ نہیں ہو سکیں:',sChaps:'اس موضوع کے ابواب',sOpen:'کھولیں',sNone:'کوئی حدیث نہیں ملی۔ کوئی اور لفظ آزمائیں یا کسی اور زبان میں تلاش کریں۔',sHadiths:'وہ احادیث جن میں یہ ذکر ہے',sMore:'مزید دکھائیں ({n} باقی)',sMax:'{n} احادیث ملیں۔ ایک وقت میں زیادہ سے زیادہ 400 پرنٹ کریں: پہلے اوپر سے ایک کتاب منتخب کریں یا زیادہ واضح الفاظ استعمال کریں۔',nHome:'ہوم',nQuran:'قرآن',nHadith:'حدیث',title:'احادیثِ نبوی ﷺ',lead:'حدیث کی بڑی کتابیں عربی متن کے ساتھ پڑھیں، ہر حدیث کے ساتھ ترجمہ۔ درجہ (صحیح، حسن وغیرہ) انہی علماء کے مطابق دکھایا گیا ہے جن کے نام ماخذ میں ہیں۔',book:'کتاب',lang:'ترجمہ',chap:'باب',num:'حدیث نمبر',go:'جائیں',find:'اس باب میں تلاش',print:'پرنٹ',arOnly:'صرف عربی',hadiths:'احادیث',chapters:'ابواب',transl:'تراجم',lang2:'دوسرا ترجمہ',noneL:'کوئی نہیں',about:'مرتبین اور مترجمین کا تعارف',aboutS:'تعارف',aboutT:'مرتبین اور مترجمین',grC:'کتابوں کے مرتبین',grT:'مترجمین',loading:'لوڈ ہو رہا ہے…',err:'یہ باب لوڈ نہیں ہو سکا۔ انٹرنیٹ کنکشن چیک کریں۔',retry:'دوبارہ کوشش کریں',prev:'پچھلا باب',next:'اگلا باب',none:'اس باب میں آپ کی تلاش سے کوئی حدیث نہیں ملی۔',notFound:'حدیث نمبر {n} اس کتاب میں نہیں ملی۔',chapterN:'باب',noTr:'ماخذ میں اس حدیث کا {l} ترجمہ موجود نہیں۔',
+  src:'احادیث کا متن اور تراجم: فواز احمد کا کھلا Hadith API (github.com/fawazahmed0/hadith-api، پبلک ڈومین)۔ درجات اسی ماخذ کے مطابق دیے گئے ہیں۔',namesEn:'ابواب کے نام صرف انگریزی میں دستیاب ہیں۔'},
+ ar:{sTitle:'البحث في الأحاديث حسب الموضوع',sWords:'الموضوع أو الكلمات',sIn:'البحث في',sGo:'ابحث',sHint:'تلميح: الكلمات المفصولة بمسافة يجب أن تكون كلها في الحديث. افصل بفاصلة للبحث عن أي منها، مثل: طلاق, نكاح',sAuto:'تلقائي (الأردية أو الإنجليزية حسب الحروف)',sTr:'الترجمة {l}',sAra:'النص العربي',sAll:'كل الكتب',sLoading:'جارٍ البحث في {b} ({i} من {n})…',sFirst:'البحث الأول يحمّل كل كتاب مرة واحدة (بضعة ميغابايت)، ثم يصبح البحث فوريًا.',sFound:'{n} حديثًا في {b} كتب عن «{q}»',sFoundP:'{n} حديثًا في {b} كتب',sCopy:'انسخ أرقام الأحاديث',sCopied:'تم النسخ',sPrint:'اطبع / PDF',sClose:'أغلق البحث',sFail:'تعذّر تحميل:',sChaps:'أبواب في هذا الموضوع',sOpen:'افتح',sNone:'لم يُعثر على حديث. جرّب كلمة أخرى أو لغة أخرى.',sHadiths:'الأحاديث التي تذكره',sMore:'اعرض المزيد (بقي {n})',sMax:'وُجد {n} حديثًا. اطبع 400 على الأكثر في كل مرة: اختر كتابًا واحدًا أولًا أو استخدم كلمات أدق.',nHome:'الرئيسية',nQuran:'القرآن',nHadith:'الحديث',title:'أحاديث النبي ﷺ',lead:'اقرأ أمهات كتب الحديث بالعربية مع ترجمة بجانب كل حديث. الأحكام كما نقلها المصدر عن العلماء المذكورين.',book:'الكتاب',lang:'الترجمة',chap:'الباب',num:'رقم الحديث',go:'اذهب',find:'ابحث في هذا الباب',print:'طباعة',arOnly:'العربية فقط',hadiths:'حديثًا',chapters:'كتابًا',transl:'ترجمات',lang2:'ترجمة ثانية',noneL:'لا شيء',about:'التعريف بالمصنفين والمترجمين',aboutS:'تعريف',aboutT:'المصنفون والمترجمون',grC:'مصنفو الكتب',grT:'المترجمون',loading:'جارٍ التحميل…',err:'تعذر تحميل هذا الباب. تحقق من اتصالك بالإنترنت.',retry:'أعد المحاولة',prev:'الباب السابق',next:'الباب التالي',none:'لا يوجد حديث في هذا الباب يطابق بحثك.',notFound:'لم يُعثر على الحديث رقم {n} في هذا الكتاب.',chapterN:'باب',noTr:'لا توجد ترجمة {l} لهذا الحديث في المصدر.',
+  src:'نصوص الأحاديث وترجماتها: واجهة Hadith API المفتوحة لفواز أحمد (github.com/fawazahmed0/hadith-api، ملك عام). الأحكام منقولة كما وردت في المصدر.',namesEn:'أسماء الكتب والأبواب متاحة بالإنجليزية فقط.'}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let L='en';const t=k=>(T[L]&&T[L][k])||T.en[k];
+const ST={book:'bukhari',lang:'urd',lang2:'',chap:1};
+try{Object.assign(ST,JSON.parse(localStorage.getItem('alMeezanHadith')||'{}'))}catch(e){}
+const saveST=()=>{try{localStorage.setItem('alMeezanHadith',JSON.stringify(ST))}catch(e){}};
+const BASES=['https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/','https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/'];
+const CACHE=new Map();
+async function getSec(ed,n){const key=ed+'/'+n;if(CACHE.has(key))return CACHE.get(key);
+ let last;for(const b of BASES){for(const suf of ['.min.json','.json']){try{const r=await fetch(`${b}${ed}/sections/${n}${suf}`);if(r.ok){const d=await r.json();CACHE.set(key,d);return d}last=r.status}catch(e){last=e}}}
+ throw new Error('load '+key+' '+last)}
+const bookName=b=>{const x=BOOKS.find(y=>y[0]===b);return x?(L==='ar'?x[1]:L==='ur'?x[3]:x[2]):b};
+const langName=c=>LANGS[c]?(L==='ar'?LANGS[c][3]:L==='ur'?LANGS[c][2]:LANGS[c][1]):c;
+const total=b=>{const s=SECS[b]||[];return s.length?Math.max(...s.map(x=>x[3])):0};
+const numF=n=>L==='en'?String(n):String(n).replace(/\d/g,d=>(L==='ur'?'۰۱۲۳۴۵۶۷۸۹':'٠١٢٣٤٥٦٧٨٩')[d]);
+
+function drawShelf(){
+ $('shelf').innerHTML=BOOKS.map(([k,ar,en,ur])=>`<button class="book${k===ST.book&&!$('view').hidden?' on':''}" data-b="${k}"><span class="ar">${ar}</span><span class="en">${en}</span>${L==='ur'?`<span class="ur">${ur}</span>`:''}<span class="n">${numF(total(k))} ${t('hadiths')} · ${SECS[k].length>1?numF(SECS[k].length)+' '+t('chapters')+' · ':''}${numF(AVAIL[k].split(' ').length)} ${t('transl')}</span></button>`).join('')}
+$('shelf').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;openBook(b.dataset.b,1)};
+
+function fillBar(){
+ $('hBook').innerHTML=BOOKS.map(b=>`<option value="${b[0]}"${b[0]===ST.book?' selected':''}>${esc(bookName(b[0]))}</option>`).join('');
+ const av=AVAIL[ST.book].split(' ');if(ST.lang&&!av.includes(ST.lang))ST.lang=av.includes('eng')?'eng':av[0];
+ $('hLang').innerHTML=`<option value="">${esc(t('arOnly'))}</option>`+av.map(c=>`<option value="${c}"${c===ST.lang?' selected':''}>${esc(langName(c))}</option>`).join('');
+ if(!av.includes(ST.lang2)||ST.lang2===ST.lang)ST.lang2='';
+ $('hLang2').innerHTML=`<option value="">${esc(t('noneL'))}</option>`+av.filter(c=>c!==ST.lang).map(c=>`<option value="${c}"${c===ST.lang2?' selected':''}>${esc(langName(c))}</option>`).join('');
+ $('hChap').innerHTML=SECS[ST.book].map(s=>`<option value="${s[0]}"${s[0]===ST.chap?' selected':''}>${numF(s[0])}. ${esc(s[1]||t('chapterN')+' '+s[0])} (${numF(s[2])}–${numF(s[3])})</option>`).join('');
+ $('hNum').max=total(ST.book)}
+function openBook(b,ch){ST.book=b;ST.chap=ch||1;$('bar').hidden=false;$('view').hidden=false;fillBar();drawShelf();loadChap();$('bar').scrollIntoView({behavior:'smooth',block:'start'})}
+
+let VIEWD=null,REQ=0;
+async function loadChap(focusN){
+ const b=ST.book,c=ST.chap,lg=ST.lang,lg2=ST.lang2,id=++REQ;saveST();
+ const sec=SECS[b].find(s=>s[0]===c)||SECS[b][0];ST.chap=sec[0];
+ location.replace('#b='+b+'&c='+sec[0]+(focusN?'&n='+focusN:''));
+ $('cTitle').textContent=`${bookName(b)} — ${numF(sec[0])}. ${sec[1]||t('chapterN')+' '+sec[0]}`;
+ $('cInfo').textContent=`${t('hadiths')}: ${numF(sec[2])}–${numF(sec[3])}`;
+ $('cNote').hidden=L==='en';$('cNote').textContent=t('namesEn');
+ $('list').innerHTML=`<p class="msg">${esc(t('loading'))}</p>`;
+ const ix=SECS[b].indexOf(sec);
+ $('prevC').disabled=ix<=0;$('nextC').disabled=ix>=SECS[b].length-1;
+ $('prevC').textContent='‹ '+t('prev');$('nextC').textContent=t('next')+' ›';
+ try{
+  const [A,B,C]=await Promise.all([getSec('ara-'+b,sec[0]),lg?getSec(lg+'-'+b,sec[0]).catch(()=>null):null,lg2?getSec(lg2+'-'+b,sec[0]).catch(()=>null):null]);
+  if(id!==REQ)return;
+  const TR=new Map((B?.hadiths||[]).map(h=>[h.hadithnumber,h]));
+  const TR2=new Map((C?.hadiths||[]).map(h=>[h.hadithnumber,h]));
+  VIEWD={b,sec,lg,lg2,items:(A.hadiths||[]).map(h=>({h,tr:TR.get(h.hadithnumber),tr2:TR2.get(h.hadithnumber)}))};
+  render();
+  if(focusN)focusHadith(focusN);else scrollTo({top:Math.max(0,$('bar').offsetTop-80)});
+ }catch(e){if(id!==REQ)return;$('list').innerHTML=`<p class="msg">${esc(t('err'))}<br><br><button class="btn p" onclick="loadChap()">${esc(t('retry'))}</button></p>`}
+}
+const gcls=g=>/mawdu|fabricat|موضوع/i.test(g)?'m':/da.?if|weak|munkar|shadh|ضعيف/i.test(g)?'d':/hasan|حسن/i.test(g)?'h':/sahih|صحيح/i.test(g)?'s':'';
+function hl(text,q){const s=esc(text);if(!q)return s;const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');return s.replace(re,m=>`<mark>${m}</mark>`)}
+function render(){
+ if(!VIEWD)return;const q=$('hQ').value.trim(),{b,lg,lg2}=VIEWD,lc=lg?LANGS[lg][0]:'';
+ const strip=s=>String(s||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'');
+ const qs=strip(q).toLowerCase();
+ const rows=VIEWD.items.filter(({h,tr,tr2})=>!q||strip(h.text).toLowerCase().includes(qs)||String(tr?.text||'').toLowerCase().includes(q.toLowerCase())||String(tr2?.text||'').toLowerCase().includes(q.toLowerCase())||String(h.hadithnumber)===q);
+ if(!rows.length){$('list').innerHTML=`<p class="msg">${esc(t('none'))}</p>`;return}
+ $('list').innerHTML=rows.map(({h,tr,tr2})=>{
+  const grades=(tr?.grades?.length?tr.grades:h.grades)||[];
+  const ref=h.reference?`${bookName(b)} ${numF(h.hadithnumber)}${h.reference.book?` · ${t('chap')} ${numF(h.reference.book)}, ${numF(h.reference.hadith)}`:''}`:'';
+  const trP=(x,g,cls)=>{const c=LANGS[g][0],lab=lg&&lg2?`<span class="tl" dir="auto">${esc(langName(g))}</span>`:'';return x&&String(x.text||'').trim()?`<div class="${cls}">${lab}<p class="tr" lang="${c}" dir="${c==='ur'?'rtl':'auto'}">${hl(x.text,q)}</p></div>`:`<div class="${cls}"><p class="tr note">${esc(t('noTr').replace('{l}',langName(g)))}</p></div>`};
+  const trText=(lg?trP(tr,lg,'t1'):'')+(lg2?trP(tr2,lg2,lg?'tr2':'t1'):'');
+  return `<article class="hc" id="h${h.hadithnumber}"><div class="hd2"><span class="num">${numF(h.hadithnumber)}</span><span class="ref">${esc(ref)}</span></div>
+   ${String(h.text||'').trim()?`<p class="ar" lang="ar">${q?hl(h.text,''):esc(h.text)}</p>`:''}${trText}
+   ${grades.length?`<div class="gr">${grades.map(g=>`<span class="${gcls(g.grade)}">${esc(g.name)}: <b>${esc(g.grade)}</b></span>`).join('')}</div>`:''}</article>`}).join('')}
+function focusHadith(n){const el=$('h'+n);if(!el)return;document.querySelectorAll('.hc.hit').forEach(x=>x.classList.remove('hit'));el.classList.add('hit');el.scrollIntoView({behavior:'smooth',block:'start'})}
+function goNum(){const n=+$('hNum').value;if(!n)return;const s=SECS[ST.book].find(x=>n>=x[2]&&n<=x[3]);
+ if(!s){alert(t('notFound').replace('{n}',n));return}
+ if(VIEWD&&VIEWD.sec[0]===s[0]&&VIEWD.b===ST.book&&$('h'+n)){$('hQ').value='';render();focusHadith(n);location.replace('#b='+ST.book+'&c='+s[0]+'&n='+n);return}
+ ST.chap=s[0];fillBar();$('hQ').value='';loadChap(n)}
+$('hBook').onchange=()=>{ST.book=$('hBook').value;ST.chap=SECS[ST.book][0][0];fillBar();drawShelf();$('hQ').value='';loadChap()};
+$('hLang').onchange=()=>{ST.lang=$('hLang').value;fillBar();loadChap()};
+$('hLang2').onchange=()=>{ST.lang2=$('hLang2').value;loadChap()};
+$('hChap').onchange=()=>{ST.chap=+$('hChap').value;$('hQ').value='';loadChap()};
+$('hGo').onclick=goNum;$('hNum').onkeydown=e=>{if(e.key==='Enter')goNum()};
+let qT;$('hQ').oninput=()=>{clearTimeout(qT);qT=setTimeout(render,200)};
+$('hPrint').onclick=()=>print();
+const step=d=>{const s=SECS[ST.book],i=s.findIndex(x=>x[0]===ST.chap)+d;if(i<0||i>=s.length)return;ST.chap=s[i][0];fillBar();$('hQ').value='';loadChap()};
+$('prevC').onclick=()=>step(-1);$('nextC').onclick=()=>step(1);
+
+
+const gridPick=(()=>{let d,cur;
+ function make(){d=document.createElement('dialog');d.className='gpk';d.innerHTML='<div class="gh"><b></b><button type="button" aria-label="Close">×</button></div><div class="gl"></div>';
+  document.body.appendChild(d);d.querySelector('.gh button').onclick=()=>d.close();
+  d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('.gl button');if(!b||!cur)return;
+   cur.value=b.dataset.v;d.close();cur.dispatchEvent(new Event('change',{bubbles:true}));cur.focus()})}
+ function open(sel,title){if(!d)make();cur=sel;const o=[...sel.options];
+  d.querySelector('.gh b').textContent=title||'';const L=d.querySelector('.gl');
+  L.className='gl'+(o.some(x=>x.text.length>6)?' w':'');
+  L.innerHTML=o.map(x=>`<button type="button" data-v="${x.value.replace(/"/g,'&quot;')}"${x.value===sel.value?' class="on"':''}>${x.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</button>`).join('');
+  (d.parentElement!==document.body||!d.open)&&d.showModal();const on=L.querySelector('.on');if(on)on.scrollIntoView({block:'center'})}
+ /* attach to selects: getTitle(sel) gives the heading */
+ return function attach(root,match,getTitle){
+  root.addEventListener('mousedown',e=>{const s=e.target.closest('select');if(!s||!s.matches(match))return;e.preventDefault();open(s,getTitle(s))});
+  root.addEventListener('keydown',e=>{const s=e.target.closest('select');if(!s||!s.matches(match))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();open(s,getTitle(s))}});
+ }})();
+
+gridPick(document.getElementById('bar'),'#hChap,#hBook',s=>s.closest('label')?.querySelector('span')?.textContent||'');
+
+
+/* ---------- topic search: chapter names + full text of whole books ---------- */
+const TOPICS=[
+ ['divorce','Divorce','طلاق','الطلاق',{eng:'divorce, talaq',urd:'طلاق',ara:'طلاق, طلق'},'divorce talaq'],
+ ['marriage','Marriage','نکاح','النكاح',{eng:'marriage, marry, married, nikah',urd:'نکاح, شادی',ara:'نكاح, تزوج'},'marriage nikah wedlock'],
+ ['prayer','Prayer','نماز','الصلاة',{eng:'prayer, prayers',urd:'نماز',ara:'صلاه, صلوات, يصلي'},'prayer salat'],
+ ['fasting','Fasting','روزہ','الصيام',{eng:'fasting, fast, ramadan',urd:'روزہ, روزے, روزوں, رمضان',ara:'صوم, صيام, صام, رمضان'},'fasting sawm saum siyam'],
+ ['zakat','Zakat','زکوٰۃ','الزكاة',{eng:'zakat, zakah',urd:'زکوٰۃ, زکاۃ, زکوۃ, زکات',ara:'زكاه'},'zakat zakah'],
+ ['hajj','Hajj','حج','الحج',{eng:'hajj, pilgrimage, umrah',urd:'حج, عمرہ',ara:'حج, عمره'},'hajj pilgrimage'],
+ ['parents','Parents','والدین','الوالدين',{eng:'parents',urd:'والدین, ماں باپ',ara:'والدين, الوالدين'},'parents'],
+ ['neighbours','Neighbours','پڑوسی','الجار',{eng:'neighbour, neighbor',urd:'پڑوسی, ہمسایہ',ara:'جار, جيران'},'neighbour neighbor'],
+ ['charity','Charity','صدقہ','الصدقة',{eng:'charity, sadaqa',urd:'صدقہ, صدقے, خیرات',ara:'صدقه, تصدق'},'charity sadaqa'],
+ ['patience','Patience','صبر','الصبر',{eng:'patience, patient',urd:'صبر',ara:'صبر'},'patience'],
+ ['knowledge','Knowledge','علم','العلم',{eng:'knowledge',urd:'علم',ara:'علم'},'knowledge'],
+ ['truth','Truth and lying','سچ اور جھوٹ','الصدق والكذب',{eng:'truthful, truthfulness, lying, falsehood',urd:'سچ, جھوٹ',ara:'صدق, كذب'},'truth lying'],
+ ['inheritance','Inheritance','وراثت','الميراث',{eng:'inherit, inheritance',urd:'وراثت, میراث, ترکہ',ara:'ميراث, ورث, يرث'},'inheritance inherit fara'],
+ ['trade','Trade','تجارت','البيوع',{eng:'trade, selling, buying, sale',urd:'تجارت, خرید, فروخت',ara:'بيع, تجاره, يبيع'},'sales trade business transactions'],
+ ['orphans','Orphans','یتیم','اليتيم',{eng:'orphan, orphans',urd:'یتیم',ara:'يتيم, يتامي'},'orphan'],
+ ['repentance','Repentance','توبہ','التوبة',{eng:'repent, repentance',urd:'توبہ',ara:'توبه, يتوب'},'repentance']];
+const ST2={q:'',in:'auto',book:'',topic:'',hits:[],chaps:[],shown:60,filter:''};
+const FULL=new Map();
+async function getFull(ed){if(FULL.has(ed))return FULL.get(ed);
+ const p=(async()=>{let last;for(const b of BASES){for(const suf of ['.min.json','.json']){try{const r=await fetch(`${b}${ed}${suf}`);if(r.ok){const d=await r.json();return d}last=r.status}catch(e){last=e}}}throw new Error('load '+ed+' '+last)})();
+ FULL.set(ed,p);p.catch(()=>FULL.delete(ed));return p}
+const AR_RE=/[\u0600-\u06FF]/;
+const DIA=/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g;
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(DIA,'')
+ .replace(/[أإآٱ]/g,'ا').replace(/[ىیئ]/g,'ي').replace(/ک/g,'ك').replace(/[ہۃةھۀ]/g,'ه').replace(/ؤ/g,'و').replace(/ı/g,'i')}
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+/* one word -> regex on normalized text: starts a word; Arabic-script words may carry و ف ب ل ك and ال in front */
+function wordRe(w){w=norm(w);if(AR_RE.test(w)){const end=[...w].length<=3?'(?![\\p{L}])':'';return new RegExp('(?:^|[^\\p{L}])(?:[وفبلك]?(?:ال)?)'+reEsc(w)+end,'u')}
+ return new RegExp('(?:^|[^\\p{L}])'+reEsc(w),'u')}
+/* "a b, c" -> [[a,b],[c]] : all words of a group, any group */
+function parseQ(q){return q.split(/[,،;]+/).map(g=>g.trim().split(/\s+/).filter(Boolean)).filter(g=>g.length)}
+function compile(q){return parseQ(q).map(g=>g.map(wordRe))}
+const matchG=(G,nt)=>G.some(g=>g.every(r=>r.test(nt)));
+/* highlight on the original text, ignoring vowel marks */
+const EQ={'ا':'[اأإآٱ]','ي':'[يیىئ]','ك':'[كک]','ه':'[هہۃةھۀ]','و':'[وؤ]'};
+function hlWords(text,q){let s=esc(text);const ws=[...new Set(parseQ(q).flat())].filter(w=>norm(w).length>1);if(!ws.length)return s;
+ const parts=ws.map(w=>{const n=norm(w);if(AR_RE.test(n))return [...n].map(c=>(EQ[c]||reEsc(c))).join('[\\u064B-\\u065F\\u0670\\u0640\\u06D6-\\u06ED]*');return reEsc(n)});
+ try{const re=new RegExp('('+parts.join('|')+')','giu');return s.replace(re,'<mark>$1</mark>')}catch(e){return s}}
+const sLangs=()=>['urd','eng','ben','fra','ind','rus','tam','tur'];
+function fillSearch(){
+ const cur=$('sIn').value||ST2.in;
+ $('sIn').innerHTML=`<option value="auto">${esc(t('sAuto'))}</option>`+sLangs().map(c=>`<option value="${c}">${esc(t('sTr').replace('{l}',langName(c)))}</option>`).join('')+`<option value="ara">${esc(t('sAra'))}</option>`;
+ $('sIn').value=cur;
+ const cb=$('sBook').value||ST2.book;
+ $('sBook').innerHTML=`<option value="">${esc(t('sAll'))}</option>`+BOOKS.map(b=>`<option value="${b[0]}">${esc(bookName(b[0]))}</option>`).join('');$('sBook').value=cb;
+ $('sChips').innerHTML=TOPICS.map(x=>`<button type="button" data-tp="${x[0]}">${esc(L==='ur'?x[2]:L==='ar'?x[3]:x[1])}</button>`).join('');
+}
+/* which editions to search, per book */
+function plan(q,inSel,book){
+ const books=book?[book]:BOOKS.map(b=>b[0]);
+ const arScript=AR_RE.test(q);
+ return books.map(b=>{const av=AVAIL[b].split(' ');let ed;
+  if(inSel==='ara')ed='ara';else if(inSel==='auto')ed=arScript?(av.includes('urd')?'urd':'ara'):(av.includes('eng')?'eng':'ara');
+  else ed=av.includes(inSel)?inSel:null;
+  return ed?{b,ed:ed+'-'+b}:null}).filter(Boolean)}
+let SRID=0;
+async function runSearch(q,opts={}){
+ q=String(q||'').trim();if(!q)return;
+ const id=++SRID,inSel=$('sIn').value,book=$('sBook').value,tp=opts.topic?TOPICS.find(x=>x[0]===opts.topic):null;
+ Object.assign(ST2,{q,in:inSel,book,topic:tp?tp[0]:'',filter:'',shown:60});
+ $('shelfWrap').hidden=true;$('bar').hidden=true;$('view').hidden=true;$('sres').hidden=false;
+ const P=plan(q,inSel,book);
+ /* chapter names are English: use the topic's English words, or the query itself */
+ const chWords=tp?tp[5]:(AR_RE.test(q)?(TOPICS.find(x=>parseQ(q).flat().some(w=>norm(x[4].urd+','+x[4].ara).split(/\s*,\s*/).includes(norm(w))))?.[5]||''):q);
+ const CG=chWords?compile(chWords.split(/\s+/).join(',')):[];
+ const chaps=[];(book?[book]:BOOKS.map(b=>b[0])).forEach(b=>(SECS[b]||[]).forEach(s=>{if(s[1]&&CG.length&&matchG(CG,norm(s[1])))chaps.push({b,s})}));
+ const prog=n=>{$('sres').innerHTML=`<div class="sprog"><div>${esc(t('sLoading').replace('{b}',P[n]?bookName(P[n].b):'').replace('{i}',numF(Math.min(n+1,P.length))).replace('{n}',numF(P.length)))}</div><div class="bar2"><i style="width:${Math.round(n/P.length*100)}%"></i></div><p class="shint">${esc(t('sFirst'))}</p></div>`};
+ const hits=[],fails=[];
+ for(let i=0;i<P.length;i++){
+  if(id!==SRID)return;prog(i);
+  const {b,ed}=P[i],lg=ed.split('-')[0];
+  let d;try{d=await getFull(ed)}catch(e){fails.push(b);continue}
+  if(id!==SRID)return;
+  const G=compile((tp&&tp[4][lg])||q);
+  const nt=d._norm||(d._norm=d.hadiths.map(h=>norm(h.text)));
+  d.hadiths.forEach((h,k)=>{if(nt[k]&&matchG(G,nt[k]))hits.push({b,lg,h})});
+ }
+ ST2.hits=hits;ST2.chaps=chaps;ST2.fails=fails;
+ try{history.replaceState(null,'','#q='+encodeURIComponent(q)+'&in='+inSel+(book?'&sb='+book:'')+(tp?'&tp='+tp[0]:''))}catch(e){}
+ drawResults();
+}
+function drawResults(){
+ const {q,hits,chaps,filter}=ST2,tp=TOPICS.find(x=>x[0]===ST2.topic);
+ const label=tp?(L==='ur'?tp[2]:L==='ar'?tp[3]:tp[1]):q;
+ const per={};hits.forEach(x=>per[x.b]=(per[x.b]||0)+1);
+ const list=filter?hits.filter(x=>x.b===filter):hits;
+ const nb=Object.keys(per).length;
+ let h=`<div class="shead"><h2>${esc(t('sFound').replace('{n}',numF(hits.length)).replace('{b}',numF(nb)).replace('{q}',label).replace(/^1 hadith/,'1 hadith').replace(/ 1 books/,' 1 book'))}</h2>
+  <div class="acts">${hits.length?`<button class="btn" id="sCopy" type="button">${esc(t('sCopy'))}</button><button class="btn p" id="sPrint" type="button">${esc(t('sPrint'))}</button>`:''}<button class="btn" id="sClose" type="button">${esc(t('sClose'))}</button></div></div>`;
+ if(ST2.fails?.length)h+=`<p class="note">${esc(t('sFail'))} ${ST2.fails.map(bookName).map(esc).join(', ')}</p>`;
+ if(hits.length)h+=`<div class="bcount"><button type="button" data-f=""${!filter?' class="on"':''}>${esc(t('sAll'))} <b>${numF(hits.length)}</b></button>${BOOKS.filter(b=>per[b[0]]).map(b=>`<button type="button" data-f="${b[0]}"${filter===b[0]?' class="on"':''}>${esc(bookName(b[0]))} <b>${numF(per[b[0]])}</b></button>`).join('')}</div>`;
+ const ch=filter?chaps.filter(c=>c.b===filter):chaps;
+ if(ch.length)h+=`<h3>${esc(t('sChaps'))}</h3><div class="chl">${ch.map(({b,s})=>`<div class="chc"><div><span class="t">${esc(bookName(b))} — ${numF(s[0])}. ${esc(s[1])}</span><small>${esc(t('hadiths'))} ${numF(s[2])}–${numF(s[3])} (${numF(s[3]-s[2]+1)})</small></div><div class="bb"><button class="btn" type="button" data-oc="${b}:${s[0]}">${esc(t('sOpen'))}</button><button class="btn" type="button" data-pc="${b}:${s[0]}">${esc(t('print'))}</button></div></div>`).join('')}</div>`;
+ if(!hits.length&&!ch.length)h+=`<p class="msg">${esc(t('sNone'))}</p>`;
+ if(list.length){
+  h+=`<h3>${esc(t('sHadiths'))}</h3><div class="list">`+list.slice(0,ST2.shown).map(({b,lg,h:x})=>{const s=SECS[b].find(y=>x.hadithnumber>=y[2]&&x.hadithnumber<=y[3]);const c=lg==='ara'?'ar':LANGS[lg][0];
+   const gr=x.grades||[];
+   return `<article class="hc sh"><div class="hd2"><span class="num">${numF(x.hadithnumber)}</span><span class="ref"><span class="bk">${esc(bookName(b))} ${numF(x.hadithnumber)}</span>${s&&s[1]?` · ${esc(s[1])}`:''}</span><button class="btn" type="button" data-oh="${b}:${x.hadithnumber}">${esc(t('sOpen'))}</button></div>
+    <p class="${lg==='ara'?'ar':'tr'}" lang="${c}" dir="${c==='ur'||c==='ar'?'rtl':'auto'}">${hlWords(x.text,(tp&&tp[4][lg])||ST2.q)}</p>
+    ${gr.length?`<div class="gr">${gr.map(g=>`<span class="${gcls(g.grade)}">${esc(g.name)}: <b>${esc(g.grade)}</b></span>`).join('')}</div>`:''}</article>`}).join('')+`</div>`;
+  if(list.length>ST2.shown)h+=`<div class="pager"><button class="btn p" id="sMore" type="button">${esc(t('sMore').replace('{n}',numF(list.length-ST2.shown)))}</button></div>`;
+ }
+ $('sres').innerHTML=h;
+}
+function closeSearch(){$('sres').hidden=true;$('shelfWrap').hidden=false;try{history.replaceState(null,'',location.pathname+location.search.replace(/[?&]q=[^&]*/,''))}catch(e){}}
+function openAt(b,n,c){const s=c?SECS[b].find(y=>y[0]===c):SECS[b].find(y=>n>=y[2]&&n<=y[3]);if(!s)return;
+ $('sres').hidden=true;$('shelfWrap').hidden=false;ST.book=b;ST.chap=s[0];$('bar').hidden=false;$('view').hidden=false;fillBar();drawShelf();loadChap(n||undefined);$('bar').scrollIntoView({behavior:'smooth',block:'start'})}
+$('sres').addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;
+ if(x.id==='sClose')return closeSearch();
+ if(x.id==='sMore'){ST2.shown+=60;drawResults();return}
+ if(x.dataset.f!=null){ST2.filter=x.dataset.f;ST2.shown=60;drawResults();return}
+ if(x.dataset.oh){const [b,n]=x.dataset.oh.split(':');openAt(b,+n);return}
+ if(x.dataset.oc){const [b,c]=x.dataset.oc.split(':');openAt(b,0,+c);return}
+ if(x.dataset.pc){const [b,c]=x.dataset.pc.split(':');const lg=AVAIL[b].split(' ').includes(ST.lang)?ST.lang:'';window.open(`${location.pathname}?pr=1&b=${b}&lg=${lg}&sc=chap&a=${c}&z=${c}&ui=${L}`,'_blank');return}
+ if(x.id==='sCopy'){const per={};(ST2.filter?ST2.hits.filter(h=>h.b===ST2.filter):ST2.hits).forEach(h=>(per[h.b]??=[]).push(h.h.hadithnumber));
+  const txt=`${t('sTitle')}: ${ST2.q}\n\n`+Object.entries(per).map(([b,ns])=>`${bookName(b)} (${ns.length}): ${ns.join(', ')}`).join('\n\n');
+  const done=()=>{x.textContent=t('sCopied');setTimeout(()=>x.textContent=t('sCopy'),2000)};
+  (navigator.clipboard?.writeText(txt)||Promise.reject()).then(done).catch(()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.append(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()});return}
+ if(x.id==='sPrint'){const list=(ST2.filter?ST2.hits.filter(h=>h.b===ST2.filter):ST2.hits);
+  if(list.length>400){alert(t('sMax').replace('{n}',numF(list.length)));return}
+  try{localStorage.setItem('alMeezanHadithSP',JSON.stringify({q:ST2.q,topic:ST2.topic,in:ST2.in,items:list.map(h=>[h.b,h.lg,h.h.hadithnumber])}))}catch(e){}
+  window.open(`${location.pathname}?pr=2&ui=${L}`,'_blank');return}
+});
+$('sForm').onsubmit=e=>{e.preventDefault();runSearch($('sQ').value)};
+$('sChips').onclick=e=>{const b=e.target.closest('[data-tp]');if(!b)return;const tp=TOPICS.find(x=>x[0]===b.dataset.tp);
+ $('sQ').value=L==='en'?tp[1].toLowerCase():L==='ur'?tp[2]:tp[3];runSearch($('sQ').value,{topic:tp[0]})};
+/* printing the search results: Arabic + the translation that was searched */
+async function printSearch(){
+ document.body.classList.add('prm');$('view').hidden=false;$('cTitle').parentElement.hidden=true;$('shelfWrap').hidden=true;
+ let o;try{o=JSON.parse(localStorage.getItem('alMeezanHadithSP')||'null')}catch(e){}
+ if(!o||!o.items?.length){$('list').innerHTML=`<p class="msg">${esc(t('sNone'))}</p>`;return}
+ const tp=TOPICS.find(x=>x[0]===o.topic),label=tp?(L==='ur'?tp[2]:L==='ar'?tp[3]:tp[1]):o.q;
+ const byB={};o.items.forEach(([b,lg,n])=>(byB[b]??=[]).push([lg,n]));
+ const parts=[];let i=0;const bs=Object.keys(byB);
+ for(const b of bs){$('pSt').textContent=`${t('loading')} ${bookName(b)} (${numF(++i)} / ${numF(bs.length)})`;
+  let A,B=null;const lg=byB[b][0][0];
+  try{A=await getFull('ara-'+b);if(lg!=='ara')B=await getFull(lg+'-'+b).catch(()=>null)}catch(e){parts.push(`<p class="msg">${esc(t('err'))} (${esc(bookName(b))})</p>`);continue}
+  const AM=new Map(A.hadiths.map(x=>[x.hadithnumber,x])),BM=new Map((B?.hadiths||[]).map(x=>[x.hadithnumber,x]));
+  parts.push(`<h2 style="color:var(--green);font-size:19px;margin:18px 0 8px;break-after:avoid">${esc(bookName(b))} (${numF(byB[b].length)})</h2>`);
+  for(const [l,n] of byB[b]){const a=AM.get(n),tr=BM.get(n),gr=(tr?.grades?.length?tr.grades:a?.grades)||[],c=l!=='ara'?LANGS[l][0]:'';
+   const s=SECS[b].find(y=>n>=y[2]&&n<=y[3]);
+   parts.push(`<article class="hc"><div class="hd2"><span class="num">${numF(n)}</span><span class="ref">${esc(bookName(b))} ${numF(n)}${s&&s[1]?' · '+esc(s[1]):''}</span></div>${a&&String(a.text||'').trim()?`<p class="ar" lang="ar">${esc(a.text)}</p>`:''}${tr&&String(tr.text||'').trim()?`<div class="t1"><p class="tr" lang="${c}" dir="${c==='ur'?'rtl':'auto'}">${esc(tr.text)}</p></div>`:''}${gr.length?`<div class="gr">${gr.map(g=>`<span class="${gcls(g.grade)}">${esc(g.name)}: <b>${esc(g.grade)}</b></span>`).join('')}</div>`:''}</article>`)}
+ }
+ document.title=`${t('sTitle')} - ${label} - Quran Al-Meezan`;
+ $('list').innerHTML=`<div class="ph1"><div class="q">${esc(label)}</div><div class="s">${esc(t('sTitle'))} · ${esc(t('sFoundP').replace('{n}',numF(o.items.length)).replace('{b}',numF(bs.length)))}</div></div>`+parts.join('')+`<p class="pcred">${esc(t('src'))}</p>`;
+ await document.fonts.ready.catch(()=>{});
+ $('pSt').textContent=L==='ur'?'تیار ہے۔ پیش منظر دیکھیں، پھر پرنٹ کریں۔':L==='ar'?'جاهز. راجع المعاينة ثم اطبع.':'Ready. Check the preview, then print.';
+ $('pGo').disabled=false;$('pGo').onclick=()=>print();printExtras();document.body.dataset.ready='1';
+}
+
+function setLang(l){L=l;const d=T[l];document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';
+ document.querySelectorAll('[data-k]').forEach(e=>{if(!d[e.dataset.k])return;if(e.dataset.h)e.innerHTML=esc(d[e.dataset.k]).replace('ﷺ','<span class="pbuh">ﷺ</span>');else e.textContent=d[e.dataset.k]});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ fillSearch();if(!$('sres').hidden&&ST2.hits)drawResults();
+ try{localStorage.setItem('noorHomeLang',l)}catch(e){}
+ drawShelf();if(!$('bar').hidden){fillBar();if(VIEWD){const sec=VIEWD.sec;$('cTitle').textContent=`${bookName(VIEWD.b)} — ${numF(sec[0])}. ${sec[1]||t('chapterN')+' '+sec[0]}`;$('cInfo').textContent=`${t('hadiths')}: ${numF(sec[2])}–${numF(sec[3])}`;$('cNote').hidden=L==='en';$('cNote').textContent=t('namesEn');$('prevC').textContent='‹ '+t('prev');$('nextC').textContent=t('next')+' ›';render()}}}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$('yr').textContent=new Date().getFullYear();
+
+const BIO_T={en:{src:'Sources',work:'Main work',cur:'Selected now',none:'No one matches your search.',filter:'Filter by name',note:'',close:'Close'},
+ ur:{src:'ماخذ',work:'اہم کام',cur:'اس وقت منتخب',none:'آپ کی تلاش سے کوئی نام نہیں ملا۔',filter:'نام سے تلاش کریں',note:'سوانح فی الحال انگریزی میں ہیں۔',close:'بند کریں'},
+ ar:{src:'المصادر',work:'أهم الأعمال',cur:'المختار الآن',none:'لا توجد نتيجة مطابقة.',filter:'ابحث بالاسم',note:'التراجم متاحة بالإنجليزية حاليًا.',close:'إغلاق'}};
+function BioDlg(o){
+ const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const d=document.createElement('dialog');d.className='bioDlg';
+ d.innerHTML='<div class="bh"><h2></h2><button class="bx" type="button">×</button></div><div class="bb"><input type="search" class="bq" autocomplete="off"><p class="bn"></p><div class="bl" dir="ltr" lang="en"></div></div>';
+ document.body.append(d);
+ const q=d.querySelector('.bq'),l=d.querySelector('.bl'),tt=()=>BIO_T[o.L()]||BIO_T.en;
+ d.querySelector('.bx').onclick=()=>d.close();
+ d.addEventListener('click',e=>{if(e.target===d)d.close()});
+ const card=(b,cur)=>{const src=b.src&&b.src.length?`<p class="sr">${E(tt().src)}: ${b.src.map(u=>`<a href="${E(u)}" target="_blank" rel="noopener">${E(u.replace(/^https?:\/\//,'').replace(/\/$/,''))}</a>`).join(' · ')}</p>`:'';
+  return `<details class="bio${cur?' cur':''}"${cur?' open':''}><summary><b>${E(b.name)}</b>${b.native?`<span class="nv" dir="auto">${E(b.native)}</span>`:''}${b.life?`<small>${E(b.life)}</small>`:''}</summary><div class="bd"><p>${E(b.text)}</p>${b.work?`<p class="wk"><b>${E(tt().work)}:</b> ${E(b.work)}</p>`:''}${src}</div></details>`};
+ function draw(){
+  const s=q.value.trim().toLowerCase(),curIds=o.cur(),curB=o.data.filter(b=>b.ids.some(i=>curIds.includes(i)));
+  const m=b=>!s||(b.name+' '+(b.native||'')+' '+b.text+' '+(b.work||'')+' '+(b.life||'')).toLowerCase().includes(s);
+  let h='';const cb=curB.filter(m);
+  if(cb.length&&!s)h+=`<h3>${E(tt().cur)}</h3>`+cb.map(b=>card(b,true)).join('');
+  const G={};o.data.filter(m).forEach(b=>{if(!s&&curB.includes(b))return;(G[o.group(b)]??=[]).push(b)});
+  Object.keys(G).sort((a,b)=>o.rank(a)-o.rank(b)||o.gname(a).localeCompare(o.gname(b))).forEach(g=>{h+=`<h3>${E(o.gname(g))}</h3>`+G[g].map(b=>card(b,false)).join('')});
+  l.innerHTML=h||`<p class="empty">${E(tt().none)}</p>`}
+ q.oninput=draw;
+ return {open(){const t=tt();d.querySelector('h2').textContent=o.title();d.querySelector('.bx').setAttribute('aria-label',t.close);q.placeholder=t.filter;q.value='';
+  const n=d.querySelector('.bn');n.textContent=t.note;n.hidden=!t.note;d.dir=o.L()==='en'?'ltr':'rtl';draw();d.showModal();l.scrollTop=0}}
+}
+const HBIOS=[{"ids":["bukhari"],"kind":"c","name":"Imam Muhammad ibn Ismail al-Bukhari","native":"محمد بن إسماعيل البخاري","life":"21 July 810 (194 AH), Bukhara – 1 September 870 (256 AH), Khartank near Samarkand.","text":"Born in Bukhara in today's Uzbekistan, he began memorising hadith as a boy and from the age of sixteen travelled across the Abbasid lands to learn from the great teachers of his time, among them Ahmad ibn Hanbal, Ali ibn al-Madini and Ishaq ibn Rahwayh. He is regarded as the foremost hadith scholar of Sunni Islam. Late in life he was forced out of Nishapur and then Bukhara, and spent his last days in Khartank.","work":"'Sahih al-Bukhari', completed around 846, which he restricted to narrations meeting his strict conditions for authenticity. It has about 7,563 narrations (with repetitions) in 97 books and is considered the most authentic book after the Quran. He also wrote 'al-Adab al-Mufrad' and 'al-Tarikh al-Kabir'.","src":["https://en.wikipedia.org/wiki/Muhammad_al-Bukhari","https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/muhammad-ibn-ismail-al-bukhari","https://sunnah.com/bukhari/about"]},{"ids":["muslim"],"kind":"c","name":"Imam Muslim ibn al-Hajjaj","native":"مسلم بن الحجاج القشيري النيسابوري","life":"c. 815–822 (200–206 AH), Nishapur – May 875 (261 AH), Nishapur.","text":"A scholar of Nishapur in Khorasan (now north-east Iran), of the Arab tribe of Qushayr. He studied in Arabia, Egypt, Iraq and Syria, then settled in his home town, where he became a lifelong friend and student of al-Bukhari and defended him when he was driven out of the city.","work":"'Sahih Muslim', second only to al-Bukhari's Sahih; together they are called 'the two Sahihs'. It is known for gathering every chain of narration for a hadith in one place, and for its introduction on the science of hadith. Imam an-Nawawi wrote its best-known commentary.","src":["https://www.wikiwand.com/en/articles/Muslim_ibn_Hajjaj","https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/muslim-ibn-al-hajjaj-c-817-875","https://sunnah.com/muslim/about"]},{"ids":["abudawud"],"kind":"c","name":"Imam Abu Dawud al-Sijistani","native":"أبو داود سليمان بن الأشعث السجستاني","life":"817–818 (202 AH), Sistan – 889 (275 AH), Basra.","text":"Sulayman ibn al-Ash'ath came from Sistan in eastern Iran and travelled widely to collect hadith. He was a student of Ahmad ibn Hanbal and followed his school, though some count him a Shafi'i. He wrote about 21 books.","work":"'Sunan Abi Dawud', the third of the Six Books, focused on hadith used in law. It has about 4,800 hadith (5,274 in the common numbering) in 43 books. He explained his method in a letter to the people of Makkah.","src":["https://wikiwand.com/en/Abu_Dawud_al-Sijistani","https://simple.wikipedia.com/wiki/Abu_Dawud","https://sunnah.com/abudawud/about"]},{"ids":["tirmidhi"],"kind":"c","name":"Imam Abu Isa al-Tirmidhi","native":"محمد بن عيسى الترمذي","life":"824 (209 AH), near Termez – 9 October 892 (279 AH), Termez.","text":"From Termez on the Oxus river, in today's Uzbekistan. He began studying hadith at about twenty and from 849–850 travelled through Khurasan, Iraq and the Hijaz. He learned most of all from al-Bukhari, whose name he mentions over a hundred times in his book, and also narrated from Abu Dawud.","work":"'Jami' al-Tirmidhi', the fourth of the Six Books, compiled about 864–884. Most Sunnis rank it as the most authentic collection after the two Sahihs. He also wrote 'al-Shama'il al-Muhammadiyya' on the Prophet's ﷺ character and appearance.","src":["https://en.wikipedia.org/wiki/Al-Tirmidhi","https://www.wikiwand.com/en/Jami%60_at-Tirmidhi"]},{"ids":["nasai"],"kind":"c","name":"Imam Ahmad ibn Shu'ayb al-Nasa'i","native":"أحمد بن شعيب النسائي","life":"c. 829 (214 AH), Nasa, Khorasan – 915 (303 AH).","text":"From Nasa in Khorasan (now Turkmenistan). He later lived in Damascus and was admired especially by the Shafi'is. Of his fifteen or so known books, six deal with the science of hadith, including one judging the reliability of narrators. Sources differ on where he died.","work":"'Sunan al-Nasa'i', also called 'al-Mujtaba' or 'al-Sunan al-Sughra', a carefully selected abridgement of his larger 'al-Sunan al-Kubra'. It is one of the Six Books and is known for its strict standards.","src":["https://en.wikipedia.org/wiki/Al-Nasa%27i","https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/nasai-al-830-915","https://sunnah.com/nasai/about"]},{"ids":["ibnmajah"],"kind":"c","name":"Imam Ibn Majah al-Qazwini","native":"محمد بن يزيد ابن ماجه القزويني","life":"824 (209 AH), Qazvin – c. 887 or 889 (273/275 AH), Qazvin.","text":"Muhammad ibn Yazid of Qazvin in Iran; 'Majah' was his father's nickname. He studied in Qazvin, Makkah and Madinah and travelled through Iraq, Syria and Egypt. Besides his Sunan he wrote a tafsir and a history, both now lost.","work":"'Sunan Ibn Majah', counted by most scholars as the sixth of the Six Books. It has 4,341 hadith in 37 books, and includes many hadith not found in the other five; some of them are weak.","src":["https://en.wikipedia.org/wiki/Ibn_Majah","https://sunnah.com/ibnmajah/about"]},{"ids":["malik"],"kind":"c","name":"Imam Malik ibn Anas","native":"مالك بن أنس الأصبحي","life":"c. 711 (93 AH), Madinah – 795 (179 AH), Madinah; buried in al-Baqi.","text":"The leading scholar of Madinah in his time, who spent almost his whole life in the city of the Prophet ﷺ. The Maliki school of law, followed today mainly in North and West Africa, is named after him. Imam al-Shafi'i was among his students.","work":"'al-Muwatta' (the well-trodden path), one of the earliest surviving books of Islamic law. It combines hadith of the Prophet ﷺ, reports from the Companions and their students, and the practice of the people of Madinah.","src":["https://en.wikipedia.org/wiki/Malik_ibn_Anas","https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/malik-ibn-anas-c-708-795"]},{"ids":["nawawi"],"kind":"c","name":"Imam Yahya ibn Sharaf an-Nawawi","native":"يحيى بن شرف النووي","life":"October 1233 (631 AH), Nawa, Syria – 21 December 1277 (676 AH), Nawa.","text":"Born in the village of Nawa south of Damascus, he moved to Damascus in 1251 and lived very simply, devoting himself to study and teaching. He died at about 45 and never married, yet became one of the leading jurists of the Shafi'i school.","work":"'al-Arba'un al-Nawawiyya' (the Forty Hadith), a set of 42 hadith, mostly from al-Bukhari and Muslim, that sum up the foundations of the religion. He also wrote 'Riyad al-Salihin', the main commentary on Sahih Muslim, and major works of Shafi'i law.","src":["https://en.wikipedia.org/wiki/Al-Nawawi","https://en.wikipedia.org/wiki/Al-Nawawi%27s_Forty_Hadith","https://www.imamghazali.org/resources/imam-al-nawawi-biography"]},{"ids":["qudsi"],"kind":"c","name":"Forty Hadith Qudsi","native":"الأحاديث القدسية","life":"A modern selection.","text":"A hadith qudsi (sacred hadith) is one in which the Prophet ﷺ reports what Allah said, in the Prophet's ﷺ own words; unlike the Quran, it is not recited in prayer. This set of forty is taken from the major collections, and each hadith shows where it comes from.","work":"The source used here does not name who selected the forty hadith or who translated them.","src":[]},{"ids":["dehlawi"],"kind":"c","name":"Shah Waliullah Muhaddith Dehlawi","native":"شاہ ولی اللہ محدث دہلوی","life":"21 February 1703, Phulat, Muzaffarnagar – 20 August 1762, Delhi.","text":"The best-known Muslim scholar of 18th-century India. He was taught by his father, Shah Abdur Rahim, and had memorised the Quran by the age of seven. In 1731 he spent about fourteen months in Makkah and Madinah studying hadith. He tried to bring the Hanafi and Shafi'i schools closer, and his sons Shah Abdul Aziz and Shah Rafi-ud-Din carried on his work.","work":"A short collection of forty hadith. His major works are 'Hujjat Allah al-Baligha', on the wisdom behind Islamic law, 'al-Fawz al-Kabir' on the principles of tafsir, and a Persian translation of the Quran.","src":["https://en.wikipedia.org/wiki/Shah_Waliullah_Dehlawi","https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/wali-allah-shah-1703-1762","https://www.rekhta.org/authors/shah-waliullah-mohaddis-delhvi/profile"]},{"ids":["eng-bukhari"],"kind":"t","name":"Dr. Muhammad Muhsin Khan","native":"محمد محسن خان","life":"1927, Kasur, Punjab – 14 July 2021, Madinah; buried in al-Baqi.","text":"A physician whose family came from Afghanistan. He studied medicine at the University of the Punjab in Lahore and in Wales, headed the department of chest diseases at King Faisal Specialist Hospital, and ran the clinic of the Islamic University of Madinah.","work":"'The Translation of the Meanings of Sahih al-Bukhari' (Arabic–English, 9 volumes), the English Bukhari offered here. With Dr. Taqi-ud-Din al-Hilali he also translated the Quran as 'The Noble Qur'an'.","src":["https://en.wikipedia.org/wiki/Muhammad_Muhsin_Khan","https://sunnah.com/bukhari/about","https://iium.edu.my/deed/hadith/bukhari/sbtintro.html"]},{"ids":["eng-muslim"],"kind":"t","name":"Abdul Hamid Siddiqui","native":"عبدالحمید صدیقی","life":"Dates not reliably published.","text":"A translator best known for his English translation of Sahih Muslim. Reliable details of his life are scarce.","work":"'Sahih Muslim, rendered into English' (4 volumes, Lahore: Sh. Muhammad Ashraf, 1971–1975), with explanatory notes and short biographies of the main narrators. It was the first complete English translation of Sahih Muslim and is the English Muslim offered here.","src":["https://sunnah.com/muslim/about","https://iium.edu.my/deed/hadith/muslim/smtintro.html","https://biblio.ie/book/sahih-muslim-being-traditions-sayings-doings/d/1081327236"]},{"ids":["rus-bukhari"],"kind":"t","name":"Abdullah Nirsha and the editors of Daura.com","native":"","life":"Russian translation.","text":"The source credits the Russian translation of Sahih al-Bukhari to Abdullah Nirsha and the editors of Daura.com, taken from isnad.link.","work":"Russian translation of Sahih al-Bukhari.","src":["https://isnad.link/book/sahih-al-buhari"]},{"ids":["*"],"kind":"t","name":"Other translations","native":"","life":"Translators not named in the source.","text":"The Hadith API by Fawaz Ahmed, which this site uses, does not name the translators of the other translations: the Urdu, Bengali, French, Indonesian, Tamil and Turkish translations, and the English translations of the other books. We will add their names here once we can confirm them.","work":"","src":["https://github.com/fawazahmed0/hadith-api"]}];
+const ABOUT=BioDlg({data:HBIOS,L:()=>L,title:()=>t('aboutT'),
+ cur:()=>{const ids=[ST.book],eds=[ST.lang,ST.lang2].filter(Boolean).map(g=>g+'-'+ST.book);ids.push(...eds);
+  if(eds.some(e=>!HBIOS.some(x=>x.ids.includes(e))))ids.push('*');return ids},
+ group:b=>b.kind,rank:k=>k==='c'?0:1,gname:k=>k==='c'?t('grC'):t('grT')});
+document.querySelectorAll('[data-ab]').forEach(b=>b.onclick=()=>ABOUT.open());
+let L0='en';try{L0=localStorage.getItem('noorHomeLang')||'en'}catch(e){}
+setLang(L0);
+/* print mode: ?pr=1&b=bukhari&lg=urd&sc=chap|num&a=1&z=3 */
+async function printMode(q){
+ document.body.classList.add('prm');$('view').hidden=false;$('cTitle').parentElement.hidden=true;
+ const b=SECS[q.get('b')]?q.get('b'):'bukhari',lg=LANGS[q.get('lg')]?q.get('lg'):'',lg2=LANGS[q.get('lg2')]&&q.get('lg2')!==lg?q.get('lg2'):'',sc=q.get('sc')==='num'?'num':'chap';
+ let a=+q.get('a')||1,z=+q.get('z')||a;if(z<a)[a,z]=[z,a];
+ const secs=sc==='chap'?SECS[b].filter(s=>s[0]>=a&&s[0]<=z):SECS[b].filter(s=>s[3]>=a&&s[2]<=z);
+ const lc=lg?LANGS[lg][0]:'',parts=[];let n=0;
+ $('pSt').textContent=t('loading');$('pGo').textContent=L==='ur'?'پرنٹ / PDF':L==='ar'?'اطبع / PDF':'Print / Save as PDF';
+ for(const s of secs){
+  $('pSt').textContent=`${t('loading')} ${numF(++n)} / ${numF(secs.length)}`;
+  let A,B=null,C=null;try{A=await getSec('ara-'+b,s[0]);if(lg)B=await getSec(lg+'-'+b,s[0]).catch(()=>null);if(lg2)C=await getSec(lg2+'-'+b,s[0]).catch(()=>null)}catch(e){parts.push(`<p class="msg">${esc(t('err'))} (${esc(s[1])})</p>`);continue}
+  const TR=new Map((B?.hadiths||[]).map(x=>[x.hadithnumber,x])),TR2=new Map((C?.hadiths||[]).map(x=>[x.hadithnumber,x]));
+  const pT=(x,g,cls)=>{if(!g||!x||!String(x.text||'').trim())return '';const c=LANGS[g][0];return `<div class="${cls}">${lg&&lg2?`<span class="tl">${esc(langName(g))}</span>`:''}<p class="tr" lang="${c}" dir="${c==='ur'?'rtl':'auto'}">${esc(x.text)}</p></div>`};
+  const hs=(A.hadiths||[]).filter(x=>sc==='chap'||(x.hadithnumber>=a&&x.hadithnumber<=z));
+  if(!hs.length)continue;
+  parts.push(`<h2 style="color:var(--green);font-size:19px;margin:18px 0 8px;break-after:avoid">${numF(s[0])}. ${esc(s[1]||t('chapterN')+' '+s[0])}</h2>`);
+  for(const x of hs){const tr=TR.get(x.hadithnumber),gr=(tr?.grades?.length?tr.grades:x.grades)||[];
+   parts.push(`<article class="hc"><div class="hd2"><span class="num">${numF(x.hadithnumber)}</span><span class="ref">${esc(bookName(b))} ${numF(x.hadithnumber)}</span></div>${String(x.text||'').trim()?`<p class="ar" lang="ar">${esc(x.text)}</p>`:''}${pT(tr,lg,'t1')}${pT(TR2.get(x.hadithnumber),lg2,lg?'tr2':'t1')}${gr.length?`<div class="gr">${gr.map(g=>`<span class="${gcls(g.grade)}">${esc(g.name)}: <b>${esc(g.grade)}</b></span>`).join('')}</div>`:''}</article>`)}
+ }
+ const rng=sc==='chap'?`${t('chap')} ${numF(a)}${z!==a?'–'+numF(z):''}`:`${t('hadiths')} ${numF(a)}${z!==a?'–'+numF(z):''}`;
+ const lgs=[lg,lg2].filter(Boolean).map(langName).join(' + ');
+ document.title=`${bookName(b)} - ${rng}${lgs?' - '+lgs:''} - Quran Al-Meezan`;
+ $('list').innerHTML=`<div class="ph1"><div class="q">${BOOKS.find(x=>x[0]===b)[1]}</div><div class="s">${esc(bookName(b))} · ${esc(rng)}</div>${lgs?`<div class="w">${esc(t('lang'))}: ${esc(lgs)}</div>`:''}</div>`+parts.join('')+`<p class="pcred">${esc(t('src'))}</p>`;
+ await document.fonts.ready.catch(()=>{});
+ $('pSt').textContent=L==='ur'?'تیار ہے۔ پیش منظر دیکھیں، پھر پرنٹ کریں۔':L==='ar'?'جاهز. راجع المعاينة ثم اطبع.':'Ready. Check the preview, then print.';
+ $('pGo').disabled=false;$('pGo').onclick=()=>print();printExtras();document.body.dataset.ready='1';
+}
+{const q=new URLSearchParams(location.search);if(q.get('pr')==='1'){const ul=q.get('ui');if(ul&&T[ul])setLang(ul);printMode(q)}
+ else if(q.get('pr')==='2'){const ul=q.get('ui');if(ul&&T[ul])setLang(ul);printSearch()}}
+/* hadith.html?q=divorce or #q=divorce&in=eng starts a topic search */
+const fromUrl=()=>{if(document.body.classList.contains('prm'))return;const a=new URLSearchParams(location.search),b=new URLSearchParams(location.hash.slice(1));
+ const q=b.get('q')||a.get('q');if(!q)return;const i=b.get('in')||a.get('in');if(i&&[...$('sIn').options].some(o=>o.value===i))$('sIn').value=i;
+ const sb=b.get('sb')||a.get('sb');if(sb&&SECS[sb])$('sBook').value=sb;if(q===ST2.q&&!$('sres').hidden)return;$('sQ').value=q;runSearch(q,{topic:b.get('tp')||a.get('tp')||''})};
+fromUrl();window.addEventListener('hashchange',()=>{if(/(^|[#&])q=/.test(location.hash))fromUrl()});
+/* links like hadith.html#b=bukhari&c=2&n=8 open that place directly */
+(()=>{const q=new URLSearchParams(location.hash.slice(1)),b=q.get('b');
+ if(b&&SECS[b]&&!document.body.classList.contains('prm')){const c=+q.get('c')||1,n=+q.get('n')||0;ST.book=b;ST.chap=c;$('bar').hidden=false;$('view').hidden=false;fillBar();drawShelf();loadChap(n||undefined)}})();
+</script>
+</body>
+</html>
