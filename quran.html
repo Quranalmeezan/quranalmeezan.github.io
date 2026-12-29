@@ -183,7 +183,7 @@ background:radial-gradient(circle,var(--paper) 52%,transparent 54%),conic-gradie
 #zoomIn:disabled,#zoomOut:disabled{opacity:.4;cursor:default}
 @media(max-width:980px){#zoomIn,#zoomOut{display:none}}
 .ptext .fbn{font-family:Inter,"Noto Naskh Arabic",sans-serif;font-size:14px;color:var(--ink)}
-.page.pimg{padding:0;border:0;background:#fff;box-shadow:0 4px 18px #0002;border-radius:6px;overflow:hidden}
+.page.pimg{padding:0;border:0;background:#fbf6e7;box-shadow:0 4px 18px #0002;border-radius:6px;overflow:hidden}
 @media(min-width:981px){
  .read.m41{max-width:1220px}
  .read.m41:not(.odd){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
@@ -191,18 +191,19 @@ background:radial-gradient(circle,var(--paper) 52%,transparent 54%),conic-gradie
  .read.m41 .page.pimg{max-width:560px;margin:0 auto}
  .read.m41.ro .mus{width:min(100%,680px)}
 }
-.page.pimg .pin{padding:0;border:0;box-shadow:none;background:#fff}
+.page.pimg .pin{padding:0;border:0;box-shadow:none;background:#fbf6e7}
 .page.pimg .ph,.page.pimg .pf{display:none}
 .ptext.pimgt{line-height:normal;text-align:start}
-.mimg{position:relative;width:100%;background:#fff;aspect-ratio:1130/1605;overflow:hidden;user-select:none;-webkit-user-select:none}
+.mimg{position:relative;width:100%;background:#fbf6e7;aspect-ratio:1130/1605;overflow:hidden;user-select:none;-webkit-user-select:none}
 /* only the white paper margin around the printed page is left out of view; the page image itself is unchanged */
 .mimg .mi{position:absolute;left:-4.8673%;top:-4.6729%;width:109.6460%;height:110.3427%}
 .mimg img{display:block;width:100%;height:100%}
+.mimg img.tone{filter:url(#m41tone)}
 .mimg .ar{position:absolute;border-radius:4px;mix-blend-mode:multiply;background:transparent}
-.mimg .ar:hover{background:rgba(150,120,60,.10)}
-.mimg .ar.sel{background:rgba(70,140,215,.22)}
-.mimg .ar.pl{background:rgba(235,180,30,.32)}
-.mimg .ar.hw{background:#f4efe2;mix-blend-mode:normal}
+#ptext .mimg .ar:hover{background:rgba(150,120,60,.10)}
+#ptext .mimg .ar.sel{background:rgba(184,134,11,.24)}
+#ptext .mimg .ar.pl{background:rgba(47,107,61,.28)}
+#ptext .mimg .ar.hw{background:#f3ead0;mix-blend-mode:normal}
 </style>
   <section class="mus">
     <div class="mh"><b data-t="mushafL">Mushaf</b><button type="button" class="box pick" id="mshf"></button></div>
@@ -311,7 +312,7 @@ dialog::backdrop{background:#0008}
       <label><span data-t="tf">Translation size</span><input type="range" id="tf" min="13" max="26"></label>
     </div>
     <label><span data-t="theme">Theme</span><select id="theme"><option value="auto" data-t="auto">Auto</option><option value="light" data-t="light">Light</option><option value="dark" data-t="dark">Dark</option></select></label>
-    <p class="cred">Madinah Mushaf 1441 pages: King Fahd Glorious Quran Printing Complex, digital copy for printing (free to use for websites and software), shown unchanged. Mushaf fonts and page layout: Quran.com (QCF V2 and V1, V4 tajweed). Bismillah calligraphy and surah-name font: Quran.com frontend (MIT licence). Hafs v3.0 and Warsh v3.0 text and fonts: King Fahd Glorious Quran Printing Complex (official files, unmodified). Hafs–Warsh ayah map: quran-ws/quran-text (CC BY 4.0). Translations, tafsir and Hafs audio: AlQuran.cloud, Quran.com and fawazahmed0/quran-api. Warsh audio: EveryAyah.com.</p>
+    <p class="cred">Madinah Mushaf 1441 pages: King Fahd Glorious Quran Printing Complex, digital copy for printing (free to use for websites and software). The text and the page's own border are unchanged; only the paper and border colours are tinted on screen to match this website. Mushaf fonts and page layout: Quran.com (QCF V2 and V1, V4 tajweed). Bismillah calligraphy and surah-name font: Quran.com frontend (MIT licence). Hafs v3.0 and Warsh v3.0 text and fonts: King Fahd Glorious Quran Printing Complex (official files, unmodified). Hafs–Warsh ayah map: quran-ws/quran-text (CC BY 4.0). Translations, tafsir and Hafs audio: AlQuran.cloud, Quran.com and fawazahmed0/quran-api. Warsh audio: EveryAyah.com.</p>
   </div>
 </dialog>
 <dialog id="repD">
@@ -1005,7 +1006,8 @@ function imgHTML(){
   /* window centred on the printed frame: even pages 220-1169, odd pages 70-1018; 138 px each side holds the juz/hizb marker */
   const C=p<=2?[255,381,728,1008]:(p%2===0?[195,72,999,1612]:[45,72,999,1612]);
   const st=`aspect-ratio:${C[2]}/${C[3]}`,mi=`left:${(-C[0]/C[2]*100).toFixed(3)}%;top:${(-C[1]/C[3]*100).toFixed(3)}%;width:${(1239/C[2]*100).toFixed(3)}%;height:${(1771/C[3]*100).toFixed(3)}%`;
-  let h=`<div class="mimg" style="${st}"><div class="mi" style="${mi}"><img id="mImg" src="${ms.src}" alt="${esc(t('page'))} ${p}" decoding="async" draggable="false">`;
+  if(!document.getElementById('m41tone'))document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="m41tone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.0205 1.0253 -0.0205 0 0  0.1976 0.5694 0.1976 0 0  0.7521 -0.5982 0.7521 0 0  0 0 0 1 0"/></filter></svg>');
+  let h=`<div class="mimg" style="${st}"><div class="mi" style="${mi}"><img id="mImg" class="tone" src="${ms.src}" alt="${esc(t('page'))} ${p}" decoding="async" draggable="false">`;
   if(ms.areas)for(const a of ms.areas.a){
     const i=idx[a.k];if(i==null)continue;
     for(const r of a.r)h+=`<span class="a ar${S.memo?' hw':''}" data-i="${i}" style="left:${(r[0]*100).toFixed(2)}%;top:${(r[1]*100).toFixed(2)}%;width:${(r[2]*100).toFixed(2)}%;height:${(r[3]*100).toFixed(2)}%"></span>`;
