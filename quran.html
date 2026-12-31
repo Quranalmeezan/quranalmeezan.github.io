@@ -1708,8 +1708,8 @@ async function buildPrint(extW){
   const script=`(function(){var go=document.getElementById('go'),st=document.getElementById('st');
 var fams=['"Amiri Quran"','Amiri','"Noto Naskh Arabic"','"Noto Nastaliq Urdu"','Inter','"KFGQPC Hafs"','"IndoPak Nastaleeq"','"Scheherazade New"'].filter(function(f){return f.indexOf('Hafs')<0&&f.indexOf('IndoPak')<0&&f.indexOf('Scheherazade')<0||${JSON.stringify(o.fam)}.indexOf(f.replace(/"/g,''))>=0});
 var all=Promise.all(fams.map(function(f){return document.fonts.load('16px '+f,'\u0628\u0633\u0645 abc').catch(function(){})})).then(function(){return document.fonts.ready});
-Promise.race([all,new Promise(function(r){setTimeout(r,10000)})]).then(function(){st.textContent=${JSON.stringify(ready)};go.disabled=false;document.body.dataset.ready='1'});
-go.onclick=function(){window.print()};})();`;
+Promise.race([all,new Promise(function(r){setTimeout(r,5000)})]).then(function(){st.textContent=${JSON.stringify(ready)};go.disabled=false;document.body.dataset.ready='1'});
+go.onclick=function(){var q=window.QAM;try{if(!q&&window.opener)q=window.opener.QAM}catch(e){}if(q&&q.app&&q.print){q.print({title:document.title}).catch(function(){window.print()});return}window.print()};})();`;
   const html=`<!DOCTYPE html><html lang="${S.ui}" dir="${uiDir}"><head><meta charset="utf-8"><title>${esc(title)}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Inter:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Nastaliq+Urdu&family=Scheherazade+New&display=block">
 <style>${prCSS(o)}</style></head><body>
